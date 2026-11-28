@@ -18,3 +18,6 @@ Current monochrome implementation uses neutral tokens plus document grayscale to
 
 ## Verification
 Check 1440×900 and 390×844, including expanded explanation. Inspect typography, overflow, control states, both chart lows and navigation. The approved owner journey supersedes the earlier first-screen-fit constraint: mobile order is result, chart, timing, then amount. Allow natural scrolling rather than shrinking the chart or controls to fit one viewport. Real-phone, screen-reader and TikTok-browser checks must be recorded separately; desktop emulation is not equivalent.
+
+## November 29, 2026 — display name
+Owner selected **River Tide** (two words) as the customer-facing name. Use Public Sans text for the full wordmark; retain the approved Signature R favicon. Legacy outlined wordmark assets remain archived and byte-identical across repos. URLs, repository identifiers, storage keys and backup formats retain `rivertide` for compatibility.

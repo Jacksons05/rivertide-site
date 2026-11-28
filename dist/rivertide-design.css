@@ -1,4 +1,4 @@
-/* Rivertide shared design v2: approved monochrome standard. Keep byte-identical across app and marketing. */
+/* River Tide shared design v2: approved monochrome standard. Keep byte-identical across app and marketing. */
 /* Match the approved black-and-white preview, including legacy chart colors and imagery. */
 html { filter:grayscale(1); }
 :root {
@@ -34,6 +34,8 @@ body.rt-design :is(.detail-modal,.edit-modal,.checkin-modal,[data-slot=dialog-co
 body.rt-design :is(.field>input,.field>select,.field>textarea,.money-input,[data-slot=select-trigger]) { border-radius:var(--rt-control-radius); min-height:var(--rt-control-height); }
 body.rt-design :is(.shared-logo,.logo-frame,.masthead .logo-frame,.footer-main .logo-frame,.preview-nav img) { width:var(--rt-logo-width); max-width:100%; height:auto; aspect-ratio:282/90; padding:0; border:0; border-radius:0; background:transparent; }
 body.rt-design .logo-frame img { width:100%; height:auto; }
+body.rt-design .rt-wordmark { display:inline-block; width:auto; height:auto; font-family:'Public Sans',sans-serif; font-size:32px!important; font-weight:600; line-height:1.2; letter-spacing:-.04em; white-space:nowrap; color:inherit; }
+body.rt-design .logo-frame:has(.rt-wordmark) { width:auto!important; aspect-ratio:auto; }
 body.rt-design :is(.contain,.preview-home) { max-width:var(--rt-content-width); }
 body.rt-design .preview-home { width:calc(100% - 64px); padding:32px 0 64px; }
 body.rt-design :is(.preview-steps,.decision-summary,.decision-facts,.settings-sections) { gap:var(--rt-gap); }

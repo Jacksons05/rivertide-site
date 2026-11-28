@@ -89,3 +89,6 @@ body.rt-design .principle-strip h2{font-size:16px!important;margin:10px 0 6px}
 }
 @media(prefers-reduced-motion:reduce){.water-backdrop::before{animation:none!important}.motion-toggle{display:none}}
 @media(forced-colors:active){.water-backdrop{display:none}}
+
+.demo-result[data-invalid=true] .chart{opacity:.8}
+#stale-result{padding:12px;border:1px solid #888}

@@ -1,5 +1,15 @@
 # Current status — website
 
+## November 29 — River Tide display name
+- Owner requested River Tide as the two-word customer-facing name. Updated visible wordmark, copy and metadata; kept URLs, storage keys, backup identifiers and Signature R favicon unchanged. Marketing share card regenerated.
+- Local checks: 62 unit tests, 40 paired browser tests, 12 website tests, builds, type checks and shared assets pass. Included in beta-readiness review branch; not production.
+
+## November 29 — beta-readiness development
+- Purchase limits now match app: $1–$1,000,000 with two decimal places. Invalid input retains last valid chart and explicit stale-result notice.
+- Added feedback entry link and configuration-gated, fixed-vocabulary event transport. Analytics remains off until account/host configuration is supplied.
+- Local verification: 12 independent browser tests and 40 paired app/site tests pass; shared assets unchanged. No production release for this branch yet.
+- Launch and integration details live in app docs/BETA-LAUNCH-KIT.md and docs/BETA-READINESS.md.
+
 ## November 28 — independent quality checks
 - Added locked development-only Playwright/axe dependencies, independent CI and screenshot review artifacts. No sibling app checkout required.
 - Fixed keyboard access to the expanded month-end table.

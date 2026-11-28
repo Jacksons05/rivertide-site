@@ -1,36 +1,41 @@
+import {createTelemetry} from './beta-telemetry.js';
+import {domain,host} from './beta-config.js';
+const track=createTelemetry(domain,host);
 import {demoProfile,forecast,purchaseScenario} from './demo-engine.js';
 const profile=demoProfile(),base=forecast(profile,profile.demoAsOf);
 const money=n=>(n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:2});
 const month=m=>new Date(m+'-15T12:00:00').toLocaleDateString('en-US',{month:'long'});
 const set=(id,value)=>document.getElementById(id).textContent=value;
 const buffer=base.breakdown.buffer,svg=document.getElementById('purchase-chart'),input=document.getElementById('purchase-amount');
-let selected='2026-10-15';
+let selected='2026-10-15',lastAmount=15000,lastDate=selected;
 set('cash',money(base.breakdown.cash));set('spend',money(base.availableToSpend));
 const labels={obligations:'Bills due within 90 days',buffer:'Minimum cushion',seasonalReserve:'Held for months when costs exceed income',snapshot:'Left after these amounts',forecastHeadroom:'Room above the cushion at the lowest month'};
 document.getElementById('math').innerHTML=Object.entries(labels).map(([key,label])=>'<div><dt>'+label+'</dt><dd>'+money(base.breakdown[key])+'</dd></div>').join('');
-set('spending-bridge',`Rivertide uses the lower of two checks: cash left after bills and reserves (${money(base.breakdown.snapshot)}), and March's room above your cushion (${money(base.breakdown.forecastHeadroom)}).`);
+set('spending-bridge',`River Tide uses the lower of two checks: cash left after bills and reserves (${money(base.breakdown.snapshot)}), and March's room above your cushion (${money(base.breakdown.forecastHeadroom)}).`);
 function update(){
- const raw=input.value,amount=Number(raw),valid=raw.trim()!==''&&Number.isFinite(amount)&&amount>=0&&amount<=1e9&&/^\d+(\.\d{0,2})?$/.test(raw);
+ const raw=input.value,entered=Number(raw),valid=raw.trim()!==''&&Number.isFinite(entered)&&entered>=1&&entered<=1000000&&/^\d+(\.\d{0,2})?$/.test(raw);
+ if(valid){lastAmount=entered;lastDate=selected;}
+ const amount=lastAmount;
  const handoff=document.querySelector('.demo-handoff');
  if(handoff){
-  const supported=valid&&amount>=1&&amount<=1000000;
+  const supported=valid;
   const url=new URL(handoff.href);url.search='';
   if(supported){url.searchParams.set('amount',String(amount));url.searchParams.set('date',selected);}
   handoff.href=url.toString();
   handoff.textContent=supported?'Explore this decision →':'Open the sample demo →';
   document.getElementById('handoff-note').hidden=supported;
  }
- input.setAttribute('aria-invalid',String(!valid));document.getElementById('result-month-wrap').hidden=!valid;document.getElementById('purchase-error').hidden=valid;
- document.querySelector('.chart').hidden=!valid;document.querySelector('.demo-details').hidden=!valid;
+ input.setAttribute('aria-invalid',String(!valid));document.getElementById('result-month-wrap').hidden=false;document.getElementById('purchase-error').hidden=valid;
+ document.querySelector('.demo-result').dataset.invalid=String(!valid);
+ const stale=document.getElementById('stale-result');stale.hidden=valid;stale.textContent=`Not updated. Showing ${money(lastAmount)} on ${lastDate}.`;
  document.querySelectorAll('[data-date]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.date===selected)));
- if(!valid){set('march-value','Enter an amount');set('low-month','');set('scenario-status','No forecast shown until the amount is valid.');set('october-low','—');set('may-low','—');return;}
- const result=purchaseScenario(profile,profile.demoAsOf,amount,selected),oct=purchaseScenario(profile,profile.demoAsOf,amount,'2026-10-15'),may=purchaseScenario(profile,profile.demoAsOf,amount,'2027-05-15');
+ const result=purchaseScenario(profile,profile.demoAsOf,amount,lastDate),oct=purchaseScenario(profile,profile.demoAsOf,amount,'2026-10-15'),may=purchaseScenario(profile,profile.demoAsOf,amount,'2027-05-15');
  set('march-value',money(result.after.projectedLow.amount));set('low-month',month(result.after.projectedLow.month));
  set('scenario-status',result.shortfall>0?`Projected low · Below your ${money(buffer)} cushion`:`Projected low · At or above your ${money(buffer)} cushion at each month end`);
  set('baseline-low',`Without: ${money(base.projectedLow.amount)} in ${month(base.projectedLow.month)}`);
  set('purchase-low',`With: ${money(result.after.projectedLow.amount)} in ${month(result.after.projectedLow.month)}`);
  set('october-low',`${money(oct.after.projectedLow.amount)} · ${month(oct.after.projectedLow.month)}`);set('may-low',`${money(may.after.projectedLow.amount)} · ${month(may.after.projectedLow.month)}`);
- set('explanation',`The ${money(amount)} purchase reduces cash from ${month(selected.slice(0,7))} onward. These are month-end estimates, not a guarantee.`);
+ set('explanation',`The ${money(amount)} purchase reduces cash from ${month(lastDate.slice(0,7))} onward. These are month-end estimates, not a guarantee.`);
  set('oct-copy',`October purchase: ${money(oct.after.projectedLow.amount)} low in ${month(oct.after.projectedLow.month)}.`);
  set('may-copy',`May purchase: ${money(may.after.projectedLow.amount)} low in ${month(may.after.projectedLow.month)}.`);
  const width=Math.max(250,svg.clientWidth),height=window.matchMedia('(max-width:760px)').matches?230:300,left=58,right=20,top=28,bottom=32;
@@ -44,6 +49,9 @@ function update(){
  svg.setAttribute('aria-label',`Projected month-end cash. Without purchase: ${money(base.projectedLow.amount)} low in ${month(base.projectedLow.month)}. With purchase: ${money(result.after.projectedLow.amount)} low in ${month(result.after.projectedLow.month)}. Cushion ${money(buffer)}.`);
  document.getElementById('monthly-values').innerHTML=base.points.map((p,i)=>`<tr><th scope="row">${p.label}</th><td>${money(p.projectedCash)}</td><td>${money(result.after.points[i].projectedCash)}</td></tr>`).join('');
 }
-input.disabled=false;input.addEventListener('input',update);
-document.querySelectorAll('[data-date]').forEach(button=>{button.disabled=false;button.addEventListener('click',()=>{selected=button.dataset.date;update();});});
+input.disabled=false;input.addEventListener('input',()=>{update();if(input.getAttribute('aria-invalid')==='false')track('scenario_completed');});
+document.querySelectorAll('[data-date]').forEach(button=>{button.disabled=false;button.addEventListener('click',()=>{selected=button.dataset.date;update();if(input.getAttribute('aria-invalid')==='false')track('scenario_completed');});});
 window.addEventListener('resize',update);update();
+
+document.querySelector('.demo-handoff')?.addEventListener('click',()=>track('demo_started'));
+if(domain && host===location.hostname)document.getElementById('measurement-note').textContent='Usage measurement: Plausible counts demo actions without financial inputs, full URLs, cookies, or replay. Requests include network and browser information. Do Not Track and Global Privacy Control disable events.';

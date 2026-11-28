@@ -13,7 +13,7 @@ Spending-room bridge: $52,400 − $16,200 bills within 90 days − $6,000 cushio
 ## App input behavior
 Purchase workspace accepts $1–$1,000,000, up to two decimal places. Blank, nonnumeric, zero, negative and above-limit input shows linked field error, aria-invalid, dimmed last-valid result/chart and explicit “Not updated” notice. Invalid dates must not invoke an invalid forecast. Reset restores sample state. Engine numeric limits are separate from UI limits.
 
-Marketing currently retains its earlier $0–$1 billion input range. This is a known cross-surface difference, not authorization to change either range silently.
+Marketing uses the same $1–$1,000,000 range and precision as the app. Invalid entries keep the last valid result visible with a Not updated notice; invalid values are never forwarded as a valid demo decision.
 
 ## Copy and access
 Use cushion and Estimated spending room; date sample cash explicitly. Label month-end projections and limitations. Preserve keyboard access, visible focus, chart descriptions and accessible exact-value tables. Keep personal browser storage isolated from resettable demo data.

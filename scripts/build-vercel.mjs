@@ -18,4 +18,5 @@ async function update(directory) {
   }
 }
 await update(output);
+await writeFile(path.join(output,'beta-config.js'), `export const domain=${JSON.stringify(process.env.PLAUSIBLE_DOMAIN || '')};\nexport const host=${JSON.stringify(process.env.ANALYTICS_HOST || '')};\n`);
 console.log('Vercel marketing build prepared.');

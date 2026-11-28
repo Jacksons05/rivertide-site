@@ -12,3 +12,6 @@ Open self-service demo, collect unfiltered owner feedback, iterate, then conside
 Do not add integrations, AI spreadsheet interpretation, browser extensions, business-sale preparation, billing or testimonials without scoped approval. Do not invent founder details, customers or guarantees. Keep mission concise; do not reintroduce founder portrait/student biography as marketing proof without direction.
 
 App repo owns this product contract. Marketing mirrors it; update both deliberately when product decisions change.
+
+## November 29, 2026 — display name
+Owner selected **River Tide** (two words) as the customer-facing name. Use Public Sans text for the full wordmark; retain the approved Signature R favicon. Legacy outlined wordmark assets remain archived and byte-identical across repos. URLs, repository identifiers, storage keys and backup formats retain `rivertide` for compatibility.

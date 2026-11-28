@@ -57,7 +57,7 @@ dialog{background:var(--palette-49);color:var(--ink)}dialog::backdrop{background
 .hero-image,.market-photo{box-shadow:0 18px 50px var(--palette-54)}
 @media(max-width:720px){.masthead .logo-frame{width:164px;padding:7px 9px}.product-name .logo-frame{width:132px}.footer-main .logo-frame{width:176px}}
 
-/* Rivertide type system: one typeface, two sizes. */
+/* River Tide type system: one typeface, two sizes. */
 body,body *,body *::before,body *::after{font-family:'Public Sans',sans-serif;font-size:var(--type-reading)!important}
 body{font-weight:400;line-height:1.55}
 body h1,body h1 *,body h2,body h2 *{font-size:var(--type-display)!important;line-height:1.18;letter-spacing:-.025em;font-weight:600}
