@@ -11,7 +11,7 @@ let selected='2026-10-15',lastAmount=15000,lastDate=selected;
 set('cash',money(base.breakdown.cash));set('spend',money(base.availableToSpend));
 const labels={obligations:'Bills due within 90 days',buffer:'Minimum cushion',seasonalReserve:'Held for months when costs exceed income',snapshot:'Left after these amounts',forecastHeadroom:'Room above the cushion at the lowest month'};
 document.getElementById('math').innerHTML=Object.entries(labels).map(([key,label])=>'<div><dt>'+label+'</dt><dd>'+money(base.breakdown[key])+'</dd></div>').join('');
-set('spending-bridge',`Rivertide uses the lower of two checks: cash left after bills and reserves (${money(base.breakdown.snapshot)}), and March's room above your cushion (${money(base.breakdown.forecastHeadroom)}).`);
+set('spending-bridge',`River Tide uses the lower of two checks: cash left after bills and reserves (${money(base.breakdown.snapshot)}), and March's room above your cushion (${money(base.breakdown.forecastHeadroom)}).`);
 function update(){
  const raw=input.value,entered=Number(raw),valid=raw.trim()!==''&&Number.isFinite(entered)&&entered>=1&&entered<=1000000&&/^\d+(\.\d{0,2})?$/.test(raw);
  if(valid){lastAmount=entered;lastDate=selected;}
