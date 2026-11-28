@@ -1,0 +1,91 @@
+/* Approved owner journey: ocean outside an opaque decision surface. */
+html{scroll-behavior:auto}
+body.tide-home{background:#121212;color:#f3f3f3;--rt-heading:32px;--rt-content-width:1248px}
+.tide-home .contain{width:min(1200px,calc(100% - 48px))}
+.tide-home .masthead{min-height:80px;padding:14px 0;gap:24px}
+.tide-home .logo-frame{width:160px!important}
+.tide-home .masthead nav{margin-left:auto}
+.tide-home .outline{background:transparent;color:#eee;border:1px solid #555}
+.tide-home main>section{padding:0;border:0}
+.hero-intro{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:48px 0 40px!important}
+.hero-intro>div:not(.water-backdrop){max-width:780px}
+.audience{color:#b5b5b5;margin:0}
+.hero-intro h1{margin:12px 0 18px;line-height:1.14!important;letter-spacing:-.035em}
+.hero-intro h1 span{color:#bcbcbc}
+.hero-note{color:#ccc;max-width:580px;margin:0}
+.water-backdrop{position:absolute;inset:0 0 0 45%;z-index:-1;pointer-events:none;opacity:.35;overflow:hidden}
+.water-backdrop::before{content:"";position:absolute;inset:-12px;background:linear-gradient(90deg,#121212,transparent 60%),linear-gradient(0deg,#121212,transparent 60%),url('assets/tide-ocean.webp') center/cover;filter:grayscale(1);animation:tide-breathe 18s ease-in-out infinite alternate}
+@keyframes tide-breathe{from{transform:scale(1)}to{transform:scale(1.06) translateY(5px)}}
+.motion-paused .water-backdrop::before,.motion-hidden .water-backdrop::before{animation-play-state:paused}
+.motion-toggle{background:#121212bb;color:#ccc;border:1px solid #454545;border-radius:6px;padding:8px 12px;white-space:nowrap;min-height:44px}
+.demo-label{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-top:1px solid #363636;color:#b5b5b5}
+.tide-home main>.decision-demo{display:grid;grid-template-columns:minmax(0,1fr) 300px;border:1px solid #454545;border-radius:12px;overflow:hidden;background:#1b1b1b}
+.demo-result{padding:28px;min-width:0;background:#1b1b1b}
+.result-label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;color:#ccc}
+.estimate-chip{border:1px solid #484848;border-radius:30px;padding:4px 12px;white-space:nowrap}
+.demo-answer h2{margin:6px 0 10px;font-variant-numeric:tabular-nums}
+body.rt-design.tide-home :is(h1,h1 span,.demo-answer h2,.demo-answer h2 span,.money-gap strong){font-size:32px!important}
+.demo-answer p{margin:0!important;color:#ccc!important}
+.chart{margin-top:18px}
+.chart svg{display:block;width:100%;height:300px;overflow:visible}
+.chart svg text{fill:#bbb}
+.chart-caption{color:#b5b5b5}
+.chart-key{display:flex;flex-direction:column;gap:8px;margin-top:12px;color:#bbb}
+.chart-key>span{display:flex;align-items:center;gap:8px}
+.chart-key i{width:22px;border-top:2px solid #eee}
+.chart-key .after{border-top-style:dashed;border-color:#aaa}
+.demo-controls{padding:28px 24px;border-left:1px solid #363636;display:flex;flex-direction:column;gap:18px;background:#202020}
+.demo-controls p{margin:0;color:#b5b5b5}
+.purchase-options{display:grid;gap:10px}
+.purchase-options button{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 8px;text-align:left;background:#202020;color:#eee;border:1px solid #555;border-radius:6px;padding:12px 14px}
+.purchase-options button span{color:#bcbcbc;font-weight:400}
+.tide-home .purchase-options button[aria-pressed=true]{background:#e7e7e7;color:#111;border-color:#e7e7e7}
+.tide-home .purchase-options button[aria-pressed=true] span{color:#333}
+.purchase-label{display:grid;gap:8px}
+.purchase-label input{font:inherit;width:100%;min-height:48px;background:#161616;color:#f5f5f5;border:1px solid #606060;border-radius:5px;padding:10px 12px;color-scheme:dark}
+.demo-controls .button{min-height:48px;text-align:center}
+.text-link{display:inline-flex;min-height:44px;align-items:center;justify-content:center}
+.demo-details{margin-top:24px;padding-top:16px;border-top:1px solid #363636}
+.demo-details summary{min-height:44px}
+.demo-details p{margin:12px 0;color:#ccc}
+.money-gap{margin-top:20px;gap:24px;flex-wrap:wrap}
+.monthly-table{overflow:auto;max-width:100%}
+.monthly-table table{width:100%;border-collapse:collapse;white-space:nowrap}
+.monthly-table :is(th,td){padding:12px 8px;text-align:right;border-bottom:1px solid #363636}
+.monthly-table :is(th,td):first-child{text-align:left}
+.tide-home main>.principle-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:40px 0}
+.principle-strip>div{border-top:1px solid #444;padding-top:20px}
+.principle-strip span{color:#999}
+body.rt-design .principle-strip h2{font-size:16px!important;margin:10px 0 6px}
+.principle-strip p{color:#bbb;margin:0}
+.home-meta{color:#999;padding-bottom:24px}
+.home-meta p{margin:0}
+.home-footer{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:24px 0;border-top:1px solid #363636;color:#bbb}
+.home-footer nav{display:flex;gap:24px;flex-wrap:wrap}
+.tide-home [hidden]{display:none!important}
+@media(max-width:760px){
+ .tide-home .contain{width:calc(100% - 32px)}
+ .tide-home .masthead{padding:8px 0;gap:8px 12px;flex-wrap:wrap}
+ .tide-home .logo-frame{width:120px!important}
+ .tide-home .masthead nav{order:3;margin:0;width:100%;justify-content:flex-start;gap:20px}
+ .masthead nav a{min-height:44px;display:flex;align-items:center}
+ .hero-intro{padding:24px 0!important;display:block}
+ .hero-intro h1{margin:8px 0 14px}
+ .hero-intro br{display:none}
+ .water-backdrop{inset:0 0 0 20%;opacity:.25}
+ .motion-toggle{margin-top:16px}
+ .demo-label{padding:14px 0}
+ .demo-label>span:last-child{display:none}
+ .tide-home main>.decision-demo{display:flex;flex-direction:column;border-radius:8px}
+ .demo-result{padding:20px 16px}
+ .result-label{margin-bottom:16px}
+ .estimate-chip{display:none}
+ .chart svg{height:200px}
+ .demo-controls{padding:20px 16px;border-left:0;border-top:1px solid #444;gap:16px}
+ .purchase-options{grid-template-columns:1fr 1fr}
+ .purchase-options button{flex-direction:column;align-items:flex-start;padding:12px}
+ .tide-home main>.principle-strip{grid-template-columns:1fr;gap:24px;padding:28px 0}
+ .demo-details .money-gap{flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.water-backdrop::before{animation:none!important}.motion-toggle{display:none}}
+@media(forced-colors:active){.water-backdrop{display:none}}

@@ -1,0 +1,13 @@
+/* Same restrained shell as the approved owner journey. Supporting content stays intact. */
+body.rt-design{background:#121212;--rt-heading:32px}
+.contain{width:min(1200px,calc(100% - 48px))}
+.masthead{min-height:80px;padding:14px 0;gap:24px}
+.masthead .logo-frame{width:160px!important}
+.masthead nav{margin-left:auto}
+.masthead nav a{min-height:44px;display:flex;align-items:center}
+.masthead [aria-current=page]{text-decoration:underline;text-underline-offset:6px}
+.masthead>.button{border-radius:6px;min-height:48px}
+.depth{max-width:800px!important}
+.story-hero,main>section:first-child{padding-top:48px}
+.footer-main .logo-frame{width:160px!important}
+@media(max-width:760px){.contain{width:calc(100% - 32px)}.masthead{gap:8px 12px;padding:8px 0}.masthead .logo-frame{width:120px!important}.masthead nav{order:3;margin:0;width:100%;gap:20px;justify-content:flex-start;flex-wrap:wrap}.masthead>.button{margin-left:auto}main>section:first-child{padding-top:24px}}
