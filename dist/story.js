@@ -11,6 +11,15 @@ document.getElementById('math').innerHTML=Object.entries(labels).map(([key,label
 set('spending-bridge',`Rivertide uses the lower of two checks: cash left after bills and reserves (${money(base.breakdown.snapshot)}), and March's room above your cushion (${money(base.breakdown.forecastHeadroom)}).`);
 function update(){
  const raw=input.value,amount=Number(raw),valid=raw.trim()!==''&&Number.isFinite(amount)&&amount>=0&&amount<=1e9&&/^\d+(\.\d{0,2})?$/.test(raw);
+ const handoff=document.querySelector('.demo-handoff');
+ if(handoff){
+  const supported=valid&&amount>=1&&amount<=1000000;
+  const url=new URL(handoff.href);url.search='';
+  if(supported){url.searchParams.set('amount',String(amount));url.searchParams.set('date',selected);}
+  handoff.href=url.toString();
+  handoff.textContent=supported?'Explore this decision →':'Open the sample demo →';
+  document.getElementById('handoff-note').hidden=supported;
+ }
  input.setAttribute('aria-invalid',String(!valid));document.getElementById('result-month-wrap').hidden=!valid;document.getElementById('purchase-error').hidden=valid;
  document.querySelector('.chart').hidden=!valid;document.querySelector('.demo-details').hidden=!valid;
  document.querySelectorAll('[data-date]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.date===selected)));
