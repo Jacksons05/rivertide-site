@@ -17,7 +17,9 @@ function update(){
  const handoff=document.querySelector('.demo-handoff');
  if(handoff){
   const supported=valid;
-  const url=new URL(handoff.href);url.search='';
+  const url=new URL(handoff.href);
+  url.searchParams.delete('amount');
+  url.searchParams.delete('date');
   if(supported){url.searchParams.set('amount',String(amount));url.searchParams.set('date',selected);}
   handoff.href=url.toString();
   handoff.textContent=supported?'Explore this decision →':'Open the sample demo →';
