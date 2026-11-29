@@ -1,6 +1,4 @@
-import {createTelemetry} from './beta-telemetry.js';
-import {domain,host} from './beta-config.js';
-const track=createTelemetry(domain,host);
+import {track} from './analytics.js';
 import {demoProfile,forecast,purchaseScenario} from './demo-engine.js';
 const profile=demoProfile(),base=forecast(profile,profile.demoAsOf);
 const money=n=>(n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:2});
@@ -54,4 +52,3 @@ document.querySelectorAll('[data-date]').forEach(button=>{button.disabled=false;
 window.addEventListener('resize',update);update();
 
 document.querySelector('.demo-handoff')?.addEventListener('click',()=>track('demo_started'));
-if(domain && host===location.hostname)document.getElementById('measurement-note').textContent='Usage measurement: Plausible counts demo actions without financial inputs, full URLs, cookies, or replay. Requests include network and browser information. Do Not Track and Global Privacy Control disable events.';
