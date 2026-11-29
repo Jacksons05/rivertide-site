@@ -1,5 +1,11 @@
 # Current status — website
 
+## November 29 — approved beta homepage
+- Beta homepage uses one audience line, one purchase-impact headline, and the sample immediately below. Invalid-input messaging names the result still shown. Feedback is in the footer. How it works includes short examples for restaurants, landscaping crews, and retail shops.
+- Homepage header centers the wordmark, keeps How it works in the header, moves Why River Tide to the footer, and uses a quieter outlined workspace link with a 48px target. Both actions share a row at 390px and 320px. The water image is brighter and wider, with a dark gradient behind the copy.
+- The desktop hero uses 40px type as a homepage-only exception. Mobile stays at 32px. The water motion control remains keyboard-operable and follows reduced-motion preferences.
+- Local Vercel build, 16 marketing browser tests and 40 paired browser tests passed. Reviewed Chromium at 1440px, 390px and 320px. Owner approved the brighter-water hybrid as the beta standard. This revision is local and awaits production release authorization.
+
 ## November 29 — River Tide display name
 - Owner requested River Tide as the two-word customer-facing name. Updated visible wordmark, copy and metadata; kept URLs, storage keys, backup identifiers and Signature R favicon unchanged. Marketing share card regenerated.
 - Local checks: 62 unit tests, 40 paired browser tests, 12 website tests, builds, type checks and shared assets pass. Included in beta-readiness review branch; not production.

@@ -4,7 +4,7 @@ test('purchase bounds retain the last valid forecast',async({page})=>{
  for(const invalid of ['0','-1','1000001','1.001','']){
   await page.locator('#purchase-amount').fill(invalid);
   await expect(page.locator('#purchase-amount')).toHaveAttribute('aria-invalid','true');
-  await expect(page.locator('#stale-result')).toContainText('Not updated. Showing $15,000');
+  await expect(page.locator('#stale-result')).toHaveText('Result still shows a $15,000 purchase in October.');
   await expect(page.locator('#purchase-chart')).toBeVisible();
   await expect(page.locator('#march-value')).toHaveText('−$8,500');
  }
