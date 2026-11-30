@@ -29,7 +29,7 @@ body.tide-home{background:#101010;color:#e1e1e1;--rt-heading:32px;--rt-content-w
 .result-label{margin:0 0 20px;color:#ccc}
 .demo-answer h2{margin:6px 0 10px;font-variant-numeric:tabular-nums}
 body.rt-design.tide-home :is(.demo-answer h2,.demo-answer h2 span,.money-gap strong){font-size:32px!important}
-body.rt-design.tide-home .hero-intro h1{font-size:clamp(3rem,7.2vw,7rem)!important}
+body.rt-design.tide-home .hero-intro h1{font-size:clamp(3rem,7.2vw,7rem)!important;font-weight:400}
 body.rt-design.tide-home :is(.result-label,.chart-caption,.chart-key span,.monthly-table :is(th,td)){font-size:.875rem!important}
 .sample-heading,.tide-home main>.home-after{padding:clamp(32px,6vw,72px) 0 24px}
 .sample-heading p{margin:8px 0 0}
