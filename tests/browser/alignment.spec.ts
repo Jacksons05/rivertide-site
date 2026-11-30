@@ -1,6 +1,11 @@
 import {test,expect} from '@playwright/test';
 test('approved homepage and sample handoff',async({page},info)=>{
+ await page.emulateMedia({reducedMotion:'no-preference'});
  await page.goto('/');
+ await expect(page.getByRole('button',{name:/water motion/i})).toHaveCount(0);
+ const water=page.locator('.water-backdrop');
+ expect(await water.evaluate(el=>getComputedStyle(el,'::before').animationName)).toBe('none');
+ expect(await water.evaluate(el=>getComputedStyle(el,'::before').backgroundImage)).toContain('tide-ocean.webp');
  await expect(page.getByRole('heading',{name:/See how a purchase could affect your cash/})).toBeVisible();
  await expect(page.locator('.demo-result')).toHaveCSS('background-color','rgb(27, 27, 27)');
  await page.locator('#buy-may').click();

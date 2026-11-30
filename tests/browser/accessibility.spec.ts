@@ -5,7 +5,16 @@ for (const route of ['/', '/how-it-works', '/why']) {
   test('accessibility and review candidate: ' + route, async ({page}, info) => {
     await page.goto(route);
     await expect(page.locator('main')).toBeVisible();
+    await expect(page.locator('html')).toHaveCSS('filter', route === '/why' ? 'none' : 'grayscale(1)');
     if (route === '/') await expect(page.locator('#buy-may')).toBeEnabled();
+    if (route === '/why') {
+      const photos = page.locator('.seasons img');
+      await expect(photos).toHaveCount(2);
+      for (const photo of await photos.all()) {
+        await photo.scrollIntoViewIfNeeded();
+        await expect(photo).toHaveCSS('filter', 'none');
+      }
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await scan(page, info, route === '/' ? 'home' : route.slice(1));
   });
