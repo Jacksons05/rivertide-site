@@ -12,19 +12,24 @@ body.tide-home{background:#121212;color:#f3f3f3;--rt-heading:32px;--rt-content-w
 .tide-home .logo-frame{width:160px!important}
 .tide-home .outline{background:transparent;color:#eee;border:1px solid #555}
 .tide-home main>section{padding:0;border:0}
-.hero-intro{position:relative;isolation:isolate;overflow:hidden;padding:36px 0 28px!important}
-.hero-intro>div:not(.water-backdrop){max-width:780px}
+.hero-intro{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:calc(100svh - 80px);padding:36px 0!important}
+.hero-copy{max-width:680px}
+.hero-demo-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:16px}
 .audience{color:#b5b5b5;margin:0}
 .hero-intro h1{margin:10px 0 0;line-height:1.14!important;letter-spacing:-.035em}
-.water-backdrop{position:absolute;inset:0 0 0 31%;z-index:-1;pointer-events:none;overflow:hidden}
-.water-backdrop::before{content:"";position:absolute;inset:-12px;background:linear-gradient(90deg,#121212 0%,#121212b8 26%,#12121226 72%),linear-gradient(0deg,#121212 0%,transparent 50%),url('assets/tide-ocean.webp') center right/cover;filter:grayscale(1)}
+.water-backdrop{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.water-backdrop::before{content:"";position:absolute;inset:-12px;background:linear-gradient(90deg,#121212 0%,#121212e6 24%,#121212a3 47%,#12121214 82%),linear-gradient(0deg,#121212 0%,transparent 50%),url('assets/tide-ocean.webp') center right/cover;filter:grayscale(1)}
+@media(prefers-reduced-motion:no-preference){
+ .water-backdrop::before{animation:water-settle 4s ease-out both}
+}
+@keyframes water-settle{from{transform:scale(1.07) translateY(-7px)}to{transform:none}}
 .tide-home main>.decision-demo{display:grid;grid-template-columns:minmax(0,1fr) 300px;border:1px solid #454545;border-radius:12px;overflow:hidden;background:#1b1b1b}
 .demo-result{padding:28px;min-width:0;background:#1b1b1b}
 .result-label{margin:0 0 20px;color:#ccc}
 .demo-answer h2{margin:6px 0 10px;font-variant-numeric:tabular-nums}
 body.rt-design.tide-home :is(.demo-answer h2,.demo-answer h2 span,.money-gap strong){font-size:32px!important}
 @media(min-width:761px){
- body.rt-design.tide-home .hero-intro h1{font-size:40px!important}
+ body.rt-design.tide-home .hero-intro h1{font-size:48px!important}
 }
 .demo-answer p{margin:0!important;color:#ccc!important}
 .chart{margin-top:18px}
@@ -68,11 +73,10 @@ body.rt-design.tide-home :is(.demo-answer h2,.demo-answer h2 span,.money-gap str
  .tide-home .masthead nav{order:0;width:auto;gap:6px}
  .tide-home .masthead .workspace-link{padding-inline:12px}
  .tide-home .masthead .workspace-link span{display:none}
- .hero-intro{padding:24px 0!important}
+ .hero-intro{align-items:end;min-height:calc(100svh - 110px);padding:32px 0 max(48px, 9svh)!important}
  .hero-intro h1{margin:8px 0 0}
  .hero-intro br{display:none}
- .water-backdrop{inset:0}
- .water-backdrop::before{background-image:linear-gradient(90deg,#121212 0%,#121212d9 55%,#12121255 100%),linear-gradient(0deg,#121212 0%,transparent 65%),url('assets/tide-ocean.webp');background-position:center,right,center right}
+ .water-backdrop::before{background-image:linear-gradient(90deg,#121212aa 0%,#12121280 50%,#1212121a 100%),linear-gradient(0deg,#121212 3%,#121212d9 30%,transparent 73%),url('assets/tide-ocean.webp');background-position:center,right,center right}
  .tide-home main>.decision-demo{display:flex;flex-direction:column;border-radius:8px}
  .demo-result{padding:20px 16px}
  .result-label{margin-bottom:16px}
