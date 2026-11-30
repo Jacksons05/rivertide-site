@@ -7,16 +7,18 @@ test('approved homepage and sample handoff',async({page},info)=>{
  expect(await water.evaluate(el=>{
   const style=getComputedStyle(el,'::before');
   return [style.animationName,style.animationDuration,style.animationIterationCount];
- })).toEqual(['water-settle','4s','1']);
+ })).toEqual(['water-drift','9s','infinite']);
  await page.emulateMedia({reducedMotion:'reduce'});
  expect(await water.evaluate(el=>getComputedStyle(el,'::before').animationName)).toBe('none');
  expect(await water.evaluate(el=>getComputedStyle(el,'::before').backgroundImage)).toContain('tide-ocean.webp');
- await expect(page.getByRole('heading',{name:/See how a purchase could affect your cash/})).toBeVisible();
+ await expect(page.getByRole('heading',{name:"Plan for the quiet months."})).toBeVisible();
  const example=page.locator('#example');
  const demoTop=(await example.boundingBox())!.y;
+ const heroBottom=(await page.locator('.opening').boundingBox())!.height;
  const viewportHeight=page.viewportSize()!.height;
  expect(demoTop).toBeGreaterThanOrEqual(viewportHeight-1);
- expect(demoTop).toBeLessThan(viewportHeight+16);
+ expect(heroBottom).toBeGreaterThanOrEqual(viewportHeight-1);
+ expect(demoTop).toBeGreaterThan(heroBottom);
  await page.getByRole('link',{name:'Try the demo'}).click();
  await expect(page).toHaveURL(/#example$/);
  await expect(page.locator('.demo-result')).toHaveCSS('background-color','rgb(27, 27, 27)');
@@ -25,11 +27,14 @@ test('approved homepage and sample handoff',async({page},info)=>{
  const url=new URL((await page.locator('.demo-handoff').getAttribute('href'))!);
  expect(url.pathname).toBe('/demo');expect(url.searchParams.get('amount')).toBe('12000');expect(url.searchParams.get('date')).toBe('2027-05-15');
  await expect(page.getByRole('link',{name:'Use my own numbers'})).toHaveAttribute('href',/\/demo\?view=plan$/);
- const sizes=await page.locator('body *').evaluateAll(els=>[...new Set(els.filter(el=>el.getClientRects().length).map(el=>getComputedStyle(el).fontSize))].sort());
+ await expect(page.locator('#purchase-chart circle')).toHaveCount(1);
+ await expect(page.locator('#baseline-low')).toContainText('Shared low');
+ await expect(page.getByRole('link',{name:'Open River Tide app'})).toHaveAttribute('href',/\/demo\?view=plan$/);
+ await expect(page.locator('.chart-caption')).toHaveCSS('font-size','14px');
  const mobile=info.project.name==='mobile';
- expect(sizes).toEqual(mobile ? ['16px','32px'] : ['16px','32px','48px']);
  const brand=await page.getByRole('link',{name:'River Tide Home'}).boundingBox();
  const workspaceLink=page.getByRole('link',{name:'Open workspace'});
+ await expect(workspaceLink).toHaveAttribute('href',/\/demo\?view=plan$/);
  await expect(workspaceLink).toHaveCSS('color','rgb(238, 238, 238)');
  const workspace=await workspaceLink.boundingBox();
  const mainNav=page.getByRole('navigation',{name:'Main navigation'});

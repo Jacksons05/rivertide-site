@@ -1,7 +1,13 @@
 # Current status — website
 
+## November 30 — wave and forecast homepage rebuild
+- Homepage opens with the River Tide wordmark, slogan, tagline, and continuously drifting water. The editable forecast starts below the opening screen. Reduced motion uses a still image.
+- The forecast marks the purchase month separately, uses a common scale across dates for the same amount, and labels a shared low once. Existing campaign handoff, invalid-input handling, and month-end table remain covered. Added a direct planning app link below the sample.
+- Vercel build and 16 marketing browser tests passed. A separate 320px touch check verified the opening and forecast.
+- Website review branch only. Production release and app checkout changes are separate.
+
 ## November 30 — Newsreader marketing typography
-- Owner selected Newsreader as the standard across the public marketing pages, including the interactive homepage sample. This is a marketing exception to the earlier Public Sans body-type guidance. The approved Public Sans wordmark and Signature R stay in place.
+- Owner selected Newsreader as the standard across the public marketing pages, including the interactive homepage sample. This is a marketing exception to the earlier Public Sans body-type guidance. The marketing header now pairs Newsreader lettering with the original Signature R.
 - Newsreader is self-hosted with its OFL license. The shared stylesheet remains byte-identical with the app. The marketing header wordmark uses the original Signature R artwork for its first letter.
 - Vercel build and 16 marketing browser tests passed. Reviewed the sample at 1440px, 390px and 320px.
 
