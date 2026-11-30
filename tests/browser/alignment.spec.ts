@@ -4,9 +4,21 @@ test('approved homepage and sample handoff',async({page},info)=>{
  await page.goto('/');
  await expect(page.getByRole('button',{name:/water motion/i})).toHaveCount(0);
  const water=page.locator('.water-backdrop');
+ expect(await water.evaluate(el=>{
+  const style=getComputedStyle(el,'::before');
+  return [style.animationName,style.animationDuration,style.animationIterationCount];
+ })).toEqual(['water-settle','4s','1']);
+ await page.emulateMedia({reducedMotion:'reduce'});
  expect(await water.evaluate(el=>getComputedStyle(el,'::before').animationName)).toBe('none');
  expect(await water.evaluate(el=>getComputedStyle(el,'::before').backgroundImage)).toContain('tide-ocean.webp');
  await expect(page.getByRole('heading',{name:/See how a purchase could affect your cash/})).toBeVisible();
+ const example=page.locator('#example');
+ const demoTop=(await example.boundingBox())!.y;
+ const viewportHeight=page.viewportSize()!.height;
+ expect(demoTop).toBeGreaterThanOrEqual(viewportHeight-1);
+ expect(demoTop).toBeLessThan(viewportHeight+16);
+ await page.getByRole('link',{name:'Try the demo'}).click();
+ await expect(page).toHaveURL(/#example$/);
  await expect(page.locator('.demo-result')).toHaveCSS('background-color','rgb(27, 27, 27)');
  await page.locator('#buy-may').click();
  await page.locator('#purchase-amount').fill('12000');
@@ -15,7 +27,7 @@ test('approved homepage and sample handoff',async({page},info)=>{
  await expect(page.getByRole('link',{name:'Use my own numbers'})).toHaveAttribute('href',/\/demo\?view=plan$/);
  const sizes=await page.locator('body *').evaluateAll(els=>[...new Set(els.filter(el=>el.getClientRects().length).map(el=>getComputedStyle(el).fontSize))].sort());
  const mobile=info.project.name==='mobile';
- expect(sizes).toEqual(mobile ? ['16px','32px'] : ['16px','32px','40px']);
+ expect(sizes).toEqual(mobile ? ['16px','32px'] : ['16px','32px','48px']);
  const brand=await page.getByRole('link',{name:'River Tide Home'}).boundingBox();
  const workspaceLink=page.getByRole('link',{name:'Open workspace'});
  await expect(workspaceLink).toHaveCSS('color','rgb(238, 238, 238)');
