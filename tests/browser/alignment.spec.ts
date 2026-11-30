@@ -34,6 +34,7 @@ test('approved homepage and sample handoff',async({page},info)=>{
  const mobile=info.project.name==='mobile';
  const brand=await page.getByRole('link',{name:'River Tide Home'}).boundingBox();
  const workspaceLink=page.getByRole('link',{name:'Open workspace'});
+ await expect(workspaceLink).toHaveAttribute('href',/\/demo\?view=plan$/);
  await expect(workspaceLink).toHaveCSS('color','rgb(238, 238, 238)');
  const workspace=await workspaceLink.boundingBox();
  const mainNav=page.getByRole('navigation',{name:'Main navigation'});
