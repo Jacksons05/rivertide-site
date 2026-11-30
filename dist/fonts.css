@@ -19,3 +19,30 @@
   font-display: swap;
   src: url(/fonts/rivertide-font-5.woff2) format('woff2');
 }
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/newsreader-latin.woff2') format('woff2');
+}
+
+body.rt-design {
+  --rt-font: 'Newsreader', Georgia, serif;
+}
+
+body.rt-design .masthead .wordmark-signature {
+  display: inline-block;
+  width: 18px;
+  color: transparent;
+  font-size: inherit !important;
+  background: url('/assets/rivertide-signature-r.svg') left 0 top 5px / auto 23px no-repeat;
+}
+
+@media (forced-colors: active) {
+  body.rt-design .masthead .wordmark-signature {
+    color: LinkText;
+    background: none;
+  }
+}
