@@ -32,12 +32,17 @@ body.rt-design {
   --rt-font: 'Newsreader', Georgia, serif;
 }
 
+body.rt-design .masthead .rt-wordmark {
+  font-family: var(--rt-font);
+  letter-spacing: -.018em;
+}
+
 body.rt-design .masthead .wordmark-signature {
   display: inline-block;
-  width: 18px;
+  width: 17px;
   color: transparent;
   font-size: inherit !important;
-  background: url('/assets/rivertide-signature-r.svg') left 0 top 5px / auto 23px no-repeat;
+  background: url('/assets/rivertide-signature-r.svg') left 0 top 4px / auto 22px no-repeat;
 }
 
 @media (forced-colors: active) {
