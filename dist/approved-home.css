@@ -1,6 +1,6 @@
 /* Approved owner journey: ocean outside an opaque decision surface. */
 html{scroll-behavior:auto}
-body.tide-home{background:#121212;color:#f3f3f3;--rt-heading:32px;--rt-content-width:1248px}
+body.tide-home{background:#101010;color:#e1e1e1;--rt-heading:32px;--rt-content-width:1248px}
 .tide-home .contain{width:min(1200px,calc(100% - 48px))}
 .tide-home .masthead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:80px;padding:12px 0;gap:16px}
 .tide-home .masthead .brand{grid-column:2;grid-row:1;justify-self:center}
@@ -12,25 +12,32 @@ body.tide-home{background:#121212;color:#f3f3f3;--rt-heading:32px;--rt-content-w
 .tide-home .logo-frame{width:160px!important}
 .tide-home .outline{background:transparent;color:#eee;border:1px solid #555}
 .tide-home main>section{padding:0;border:0}
-.hero-intro{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:calc(100svh - 80px);padding:36px 0!important}
+.opening{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:flex;flex-direction:column}
+.hero-intro{display:grid;align-items:end;flex:1;padding:32px 0 clamp(32px,10svh,112px)}
 .hero-copy{max-width:680px}
-.hero-demo-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:16px}
-.audience{color:#b5b5b5;margin:0}
-.hero-intro h1{margin:10px 0 0;line-height:1.14!important;letter-spacing:-.035em}
+.hero-demo-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:16px;padding:8px 14px;border:1px solid #888;background:#171717;color:#eee}
+.audience{color:#ddd;margin:12px 0 0;max-width:38ch}
+.hero-intro h1{margin:0;max-width:9.5ch;line-height:1!important;letter-spacing:-.035em}
 .water-backdrop{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .water-backdrop::before{content:"";position:absolute;inset:-12px;background:linear-gradient(90deg,#121212 0%,#121212e6 24%,#121212a3 47%,#12121214 82%),linear-gradient(0deg,#121212 0%,transparent 50%),url('assets/tide-ocean.webp') center right/cover;filter:grayscale(1)}
 @media(prefers-reduced-motion:no-preference){
- .water-backdrop::before{animation:water-settle 4s ease-out both}
+ .water-backdrop::before{animation:water-drift 9s ease-in-out infinite alternate}
 }
-@keyframes water-settle{from{transform:scale(1.07) translateY(-7px)}to{transform:none}}
+@keyframes water-drift{from{transform:scale(1.015) translateY(3px)}to{transform:scale(1.075) translateY(-7px)}}
 .tide-home main>.decision-demo{display:grid;grid-template-columns:minmax(0,1fr) 300px;border:1px solid #454545;border-radius:12px;overflow:hidden;background:#1b1b1b}
 .demo-result{padding:28px;min-width:0;background:#1b1b1b}
 .result-label{margin:0 0 20px;color:#ccc}
 .demo-answer h2{margin:6px 0 10px;font-variant-numeric:tabular-nums}
 body.rt-design.tide-home :is(.demo-answer h2,.demo-answer h2 span,.money-gap strong){font-size:32px!important}
-@media(min-width:761px){
- body.rt-design.tide-home .hero-intro h1{font-size:48px!important}
-}
+body.rt-design.tide-home .hero-intro h1{font-size:clamp(3rem,7.2vw,7rem)!important}
+body.rt-design.tide-home :is(.result-label,.chart-caption,.chart-key span,.monthly-table :is(th,td)){font-size:.875rem!important}
+.sample-heading,.tide-home main>.home-after{padding:clamp(32px,6vw,72px) 0 24px}
+.sample-heading p{margin:8px 0 0}
+.tide-home main>.home-after{border-top:1px solid #363636;padding-bottom:clamp(32px,6vw,72px)}
+.home-after ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;padding:0}
+.home-after li{border-top:1px solid #454545;padding-top:12px}
+.home-after strong{display:block}
+.home-after .button{display:inline-flex;align-items:center;min-height:48px}
 .demo-answer p{margin:0!important;color:#ccc!important}
 .chart{margin-top:18px}
 .chart svg{display:block;width:100%;height:300px;overflow:visible}
@@ -73,9 +80,8 @@ body.rt-design.tide-home :is(.demo-answer h2,.demo-answer h2 span,.money-gap str
  .tide-home .masthead nav{order:0;width:auto;gap:6px}
  .tide-home .masthead .workspace-link{padding-inline:12px}
  .tide-home .masthead .workspace-link span{display:none}
- .hero-intro{align-items:end;min-height:calc(100svh - 110px);padding:32px 0 max(48px, 9svh)!important}
- .hero-intro h1{margin:8px 0 0}
- .hero-intro br{display:none}
+ .hero-intro{padding:24px 0 clamp(28px,8svh,64px)}
+ .home-after ul{grid-template-columns:1fr}
  .water-backdrop::before{background-image:linear-gradient(90deg,#121212aa 0%,#12121280 50%,#1212121a 100%),linear-gradient(0deg,#121212 3%,#121212d9 30%,transparent 73%),url('assets/tide-ocean.webp');background-position:center,right,center right}
  .tide-home main>.decision-demo{display:flex;flex-direction:column;border-radius:8px}
  .demo-result{padding:20px 16px}
