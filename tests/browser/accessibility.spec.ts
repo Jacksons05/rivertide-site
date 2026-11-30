@@ -5,6 +5,13 @@ for (const route of ['/', '/how-it-works', '/why']) {
   test('accessibility and review candidate: ' + route, async ({page}, info) => {
     await page.goto(route);
     await expect(page.locator('main')).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('h1')).toHaveCSS('font-family', /Newsreader/);
+    const brand = page.getByRole('link', {name: 'River Tide Home'});
+    await expect(brand.locator('.rt-wordmark')).toHaveCSS('font-family', /Public Sans/);
+    await expect(brand.locator('.rt-wordmark')).toHaveText('River Tide');
+    await expect(brand.locator('.wordmark-signature')).toHaveCSS('background-image', /rivertide-signature-r\.svg/);
+    expect(await page.evaluate(() => [...document.fonts].some(font => font.family === 'Newsreader' && font.status === 'loaded'))).toBe(true);
     await expect(page.locator('html')).toHaveCSS('filter', route === '/why' ? 'none' : 'grayscale(1)');
     if (route === '/') await expect(page.locator('#buy-may')).toBeEnabled();
     if (route === '/why') {
