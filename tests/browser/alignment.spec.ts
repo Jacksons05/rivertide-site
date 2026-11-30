@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 test('approved homepage and sample handoff',async({page},info)=>{
  await page.goto('/');
- await expect(page.getByRole('heading',{name:/See what today’s decisions/})).toBeVisible();
+ await expect(page.getByRole('heading',{name:/See how a purchase could affect your cash/})).toBeVisible();
  await expect(page.locator('.demo-result')).toHaveCSS('background-color','rgb(27, 27, 27)');
  await page.locator('#buy-may').click();
  await page.locator('#purchase-amount').fill('12000');
@@ -9,7 +9,22 @@ test('approved homepage and sample handoff',async({page},info)=>{
  expect(url.pathname).toBe('/demo');expect(url.searchParams.get('amount')).toBe('12000');expect(url.searchParams.get('date')).toBe('2027-05-15');
  await expect(page.getByRole('link',{name:'Use my own numbers'})).toHaveAttribute('href',/\/demo\?view=plan$/);
  const sizes=await page.locator('body *').evaluateAll(els=>[...new Set(els.filter(el=>el.getClientRects().length).map(el=>getComputedStyle(el).fontSize))].sort());
- expect(sizes).toEqual(['16px','32px']);
+ const mobile=info.project.name==='mobile';
+ expect(sizes).toEqual(mobile ? ['16px','32px'] : ['16px','32px','40px']);
+ const brand=await page.getByRole('link',{name:'River Tide Home'}).boundingBox();
+ const workspaceLink=page.getByRole('link',{name:'Open workspace'});
+ await expect(workspaceLink).toHaveCSS('color','rgb(238, 238, 238)');
+ const workspace=await workspaceLink.boundingBox();
+ const mainNav=page.getByRole('navigation',{name:'Main navigation'});
+ await expect(mainNav.getByRole('link')).toHaveCount(1);
+ await expect(mainNav.getByRole('link',{name:'How it works'})).toHaveAttribute('href','/how-it-works');
+ await expect(page.getByRole('navigation',{name:'Footer navigation'}).getByRole('link',{name:'Why River Tide'})).toHaveAttribute('href','/why');
+ const navigation=await mainNav.boundingBox();
+ const center=brand!.x+brand!.width/2;
+ expect(Math.abs(center-page.viewportSize()!.width/2)).toBeLessThan(1);
+ expect(workspace!.height).toBeGreaterThanOrEqual(48);
+ expect(Math.abs(workspace!.y-navigation!.y)).toBeLessThan(1);
+ if(mobile) expect(navigation!.y).toBeGreaterThanOrEqual(brand!.y+brand!.height);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.screenshot({path:info.outputPath('approved-home.png'),fullPage:true});
  await page.locator('#purchase-amount').fill('1000001');

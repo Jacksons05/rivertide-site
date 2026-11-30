@@ -27,15 +27,15 @@ function update(){
  }
  input.setAttribute('aria-invalid',String(!valid));document.getElementById('result-month-wrap').hidden=false;document.getElementById('purchase-error').hidden=valid;
  document.querySelector('.demo-result').dataset.invalid=String(!valid);
- const stale=document.getElementById('stale-result');stale.hidden=valid;stale.textContent=`Not updated. Showing ${money(lastAmount)} on ${lastDate}.`;
+ const stale=document.getElementById('stale-result');stale.hidden=valid;stale.textContent=`Result still shows a ${money(lastAmount)} purchase in ${month(lastDate.slice(0,7))}.`;
  document.querySelectorAll('[data-date]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.date===selected)));
  const result=purchaseScenario(profile,profile.demoAsOf,amount,lastDate),oct=purchaseScenario(profile,profile.demoAsOf,amount,'2026-10-15'),may=purchaseScenario(profile,profile.demoAsOf,amount,'2027-05-15');
  set('march-value',money(result.after.projectedLow.amount));set('low-month',month(result.after.projectedLow.month));
  set('scenario-status',result.shortfall>0?`Projected low · Below your ${money(buffer)} cushion`:`Projected low · At or above your ${money(buffer)} cushion at each month end`);
- set('baseline-low',`Without: ${money(base.projectedLow.amount)} in ${month(base.projectedLow.month)}`);
- set('purchase-low',`With: ${money(result.after.projectedLow.amount)} in ${month(result.after.projectedLow.month)}`);
+ set('baseline-low',`Without purchase: ${money(base.projectedLow.amount)} in ${month(base.projectedLow.month)}`);
+ set('purchase-low',`With purchase: ${money(result.after.projectedLow.amount)} in ${month(result.after.projectedLow.month)}`);
  set('october-low',`${money(oct.after.projectedLow.amount)} · ${month(oct.after.projectedLow.month)}`);set('may-low',`${money(may.after.projectedLow.amount)} · ${month(may.after.projectedLow.month)}`);
- set('explanation',`The ${money(amount)} purchase reduces cash from ${month(lastDate.slice(0,7))} onward. These are month-end estimates, not a guarantee.`);
+ set('explanation',`The ${money(amount)} purchase reduces cash from ${month(lastDate.slice(0,7))} onward. Each point estimates cash at the end of the month.`);
  set('oct-copy',`October purchase: ${money(oct.after.projectedLow.amount)} low in ${month(oct.after.projectedLow.month)}.`);
  set('may-copy',`May purchase: ${money(may.after.projectedLow.amount)} low in ${month(may.after.projectedLow.month)}.`);
  const width=Math.max(250,svg.clientWidth),height=window.matchMedia('(max-width:760px)').matches?230:300,left=58,right=20,top=28,bottom=32;

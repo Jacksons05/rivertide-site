@@ -2,29 +2,33 @@
 html{scroll-behavior:auto}
 body.tide-home{background:#121212;color:#f3f3f3;--rt-heading:32px;--rt-content-width:1248px}
 .tide-home .contain{width:min(1200px,calc(100% - 48px))}
-.tide-home .masthead{min-height:80px;padding:14px 0;gap:24px}
+.tide-home .masthead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:80px;padding:12px 0;gap:16px}
+.tide-home .masthead .brand{grid-column:2;grid-row:1;justify-self:center}
+.tide-home .masthead nav{grid-column:1;grid-row:1;align-items:center;gap:24px}
+.tide-home .masthead nav a{display:flex;align-items:center;min-height:48px;white-space:nowrap}
+.tide-home .masthead nav a:hover{text-decoration:underline}
+.tide-home .masthead .workspace-link{grid-column:3;grid-row:1;justify-self:end;display:inline-flex;align-items:center;min-height:48px;gap:10px;padding:8px 14px;background:transparent;color:#eee!important;border:1px solid #555;white-space:nowrap}
+.tide-home .masthead .workspace-link:hover{background:#242424}
 .tide-home .logo-frame{width:160px!important}
-.tide-home .masthead nav{margin-left:auto}
 .tide-home .outline{background:transparent;color:#eee;border:1px solid #555}
 .tide-home main>section{padding:0;border:0}
-.hero-intro{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:48px 0 40px!important}
+.hero-intro{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:36px 0 28px!important}
 .hero-intro>div:not(.water-backdrop){max-width:780px}
 .audience{color:#b5b5b5;margin:0}
-.hero-intro h1{margin:12px 0 18px;line-height:1.14!important;letter-spacing:-.035em}
-.hero-intro h1 span{color:#bcbcbc}
-.hero-note{color:#ccc;max-width:580px;margin:0}
-.water-backdrop{position:absolute;inset:0 0 0 45%;z-index:-1;pointer-events:none;opacity:.35;overflow:hidden}
-.water-backdrop::before{content:"";position:absolute;inset:-12px;background:linear-gradient(90deg,#121212,transparent 60%),linear-gradient(0deg,#121212,transparent 60%),url('assets/tide-ocean.webp') center/cover;filter:grayscale(1);animation:tide-breathe 18s ease-in-out infinite alternate}
+.hero-intro h1{margin:10px 0 0;line-height:1.14!important;letter-spacing:-.035em}
+.water-backdrop{position:absolute;inset:0 0 0 31%;z-index:-1;pointer-events:none;overflow:hidden}
+.water-backdrop::before{content:"";position:absolute;inset:-12px;background:linear-gradient(90deg,#121212 0%,#121212b8 26%,#12121226 72%),linear-gradient(0deg,#121212 0%,transparent 50%),url('assets/tide-ocean.webp') center right/cover;filter:grayscale(1);animation:tide-breathe 18s ease-in-out infinite alternate}
 @keyframes tide-breathe{from{transform:scale(1)}to{transform:scale(1.06) translateY(5px)}}
 .motion-paused .water-backdrop::before,.motion-hidden .water-backdrop::before{animation-play-state:paused}
 .motion-toggle{background:#121212bb;color:#ccc;border:1px solid #454545;border-radius:6px;padding:8px 12px;white-space:nowrap;min-height:44px}
-.demo-label{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-top:1px solid #363636;color:#b5b5b5}
 .tide-home main>.decision-demo{display:grid;grid-template-columns:minmax(0,1fr) 300px;border:1px solid #454545;border-radius:12px;overflow:hidden;background:#1b1b1b}
 .demo-result{padding:28px;min-width:0;background:#1b1b1b}
-.result-label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;color:#ccc}
-.estimate-chip{border:1px solid #484848;border-radius:30px;padding:4px 12px;white-space:nowrap}
+.result-label{margin:0 0 20px;color:#ccc}
 .demo-answer h2{margin:6px 0 10px;font-variant-numeric:tabular-nums}
-body.rt-design.tide-home :is(h1,h1 span,.demo-answer h2,.demo-answer h2 span,.money-gap strong){font-size:32px!important}
+body.rt-design.tide-home :is(.demo-answer h2,.demo-answer h2 span,.money-gap strong){font-size:32px!important}
+@media(min-width:761px){
+ body.rt-design.tide-home .hero-intro h1{font-size:40px!important}
+}
 .demo-answer p{margin:0!important;color:#ccc!important}
 .chart{margin-top:18px}
 .chart svg{display:block;width:100%;height:300px;overflow:visible}
@@ -53,38 +57,33 @@ body.rt-design.tide-home :is(h1,h1 span,.demo-answer h2,.demo-answer h2 span,.mo
 .monthly-table table{width:100%;border-collapse:collapse;white-space:nowrap}
 .monthly-table :is(th,td){padding:12px 8px;text-align:right;border-bottom:1px solid #363636}
 .monthly-table :is(th,td):first-child{text-align:left}
-.tide-home main>.principle-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:40px 0}
-.principle-strip>div{border-top:1px solid #444;padding-top:20px}
-.principle-strip span{color:#999}
-body.rt-design .principle-strip h2{font-size:16px!important;margin:10px 0 6px}
-.principle-strip p{color:#bbb;margin:0}
-.home-meta{color:#999;padding-bottom:24px}
+.home-meta{color:#999;padding:20px 0 24px}
 .home-meta p{margin:0}
+.home-meta p + p{margin-top:8px}
 .home-footer{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:24px 0;border-top:1px solid #363636;color:#bbb}
 .home-footer nav{display:flex;gap:24px;flex-wrap:wrap}
 .tide-home [hidden]{display:none!important}
 @media(max-width:760px){
  .tide-home .contain{width:calc(100% - 32px)}
- .tide-home .masthead{padding:8px 0;gap:8px 12px;flex-wrap:wrap}
- .tide-home .logo-frame{width:120px!important}
- .tide-home .masthead nav{order:3;margin:0;width:100%;justify-content:flex-start;gap:20px}
- .masthead nav a{min-height:44px;display:flex;align-items:center}
+ .tide-home .masthead{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 20px;padding:10px 0}
+ .tide-home .masthead .brand{display:flex;justify-content:center;flex-basis:100%}
+ .tide-home .logo-frame{width:auto!important}
+ .tide-home .masthead nav{order:0;width:auto;gap:6px}
+ .tide-home .masthead .workspace-link{padding-inline:12px}
+ .tide-home .masthead .workspace-link span{display:none}
  .hero-intro{padding:24px 0!important;display:block}
- .hero-intro h1{margin:8px 0 14px}
+ .hero-intro h1{margin:8px 0 0}
  .hero-intro br{display:none}
- .water-backdrop{inset:0 0 0 20%;opacity:.25}
- .motion-toggle{margin-top:16px}
- .demo-label{padding:14px 0}
- .demo-label>span:last-child{display:none}
+ .water-backdrop{inset:0}
+ .water-backdrop::before{background-image:linear-gradient(90deg,#121212 0%,#121212d9 55%,#12121255 100%),linear-gradient(0deg,#121212 0%,transparent 65%),url('assets/tide-ocean.webp');background-position:center,right,center right}
+ .motion-toggle{display:block;margin:12px 0 0 auto}
  .tide-home main>.decision-demo{display:flex;flex-direction:column;border-radius:8px}
  .demo-result{padding:20px 16px}
  .result-label{margin-bottom:16px}
- .estimate-chip{display:none}
  .chart svg{height:200px}
  .demo-controls{padding:20px 16px;border-left:0;border-top:1px solid #444;gap:16px}
  .purchase-options{grid-template-columns:1fr 1fr}
  .purchase-options button{flex-direction:column;align-items:flex-start;padding:12px}
- .tide-home main>.principle-strip{grid-template-columns:1fr;gap:24px;padding:28px 0}
  .demo-details .money-gap{flex-direction:column;align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){.water-backdrop::before{animation:none!important}.motion-toggle{display:none}}
