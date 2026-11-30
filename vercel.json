@@ -2,5 +2,12 @@
   "cleanUrls": true,
   "outputDirectory": ".vercel-site",
   "buildCommand": "node scripts/build-vercel.mjs",
-  "installCommand": ""
+  "installCommand": "",
+  "redirects": [
+    {
+      "source": "/:page(can-i-afford-this|concept|demo|legacy-demo|onboarding|preview|settings|whats-coming-up|where-can-i-save|workspace)",
+      "destination": "https://www.river-tide.com/:page",
+      "permanent": false
+    }
+  ]
 }
