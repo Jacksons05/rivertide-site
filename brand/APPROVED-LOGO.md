@@ -12,3 +12,10 @@ Each corresponding asset in marketing dist/assets/ and app public/ must remain b
 
 ## November 29, 2026 — display name
 Owner selected **River Tide** (two words) as the customer-facing name. Use Public Sans text for the full wordmark; retain the approved Signature R favicon. Legacy outlined wordmark assets remain archived and byte-identical across repos. URLs, repository identifiers, storage keys and backup formats retain `rivertide` for compatibility.
+
+## November 30, 2026 — final River Tide logo
+
+The owner approved Signature R as the final River Tide brand mark. Use the original transparent Signature R SVG for the favicon and scalable assets. Use the square 1080 × 1080 PNG on Graphite for social profiles. The website and app display the two-word River Tide wordmark in Public Sans.
+
+- [Signature R SVG](https://river-tide.com/assets/rivertide-signature-r.svg)
+- [Square social PNG](https://river-tide.com/assets/river-tide-logo-1080.png)
