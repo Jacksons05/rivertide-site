@@ -7,8 +7,8 @@ body.tide-home{background:#101010;color:#e1e1e1;--rt-heading:32px;--rt-content-w
 .tide-home .masthead nav{grid-column:1;grid-row:1;align-items:center;gap:24px}
 .tide-home .masthead nav a{display:flex;align-items:center;min-height:48px;white-space:nowrap}
 .tide-home .masthead nav a:hover{text-decoration:underline}
-.tide-home .masthead .workspace-link{grid-column:3;grid-row:1;justify-self:end;display:inline-flex;align-items:center;min-height:48px;gap:10px;padding:8px 14px;background:transparent;color:#eee!important;border:1px solid #555;white-space:nowrap}
-.tide-home .masthead .workspace-link:hover{background:#242424}
+.tide-home .masthead .workspace-link{grid-column:3;grid-row:1;justify-self:end;display:inline-flex;align-items:center;min-height:48px;gap:10px;padding:8px 14px;background:rgba(38,38,38,.88);color:#eee!important;border:1px solid #818181;white-space:nowrap}
+.tide-home .masthead .workspace-link:hover{background:#353535}
 .tide-home .logo-frame{width:160px!important}
 .tide-home .outline{background:transparent;color:#eee;border:1px solid #555}
 .tide-home main>section{padding:0;border:0}
