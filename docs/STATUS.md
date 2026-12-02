@@ -1,6 +1,6 @@
 # Current status — website
 
-## December 2 — premium motion and polish (review branch)
+## December 2 — premium motion and polish (released in #22, owner-authorized)
 - Owner asked for a premium feel. Homepage only, within the approved monochrome, two-size type and reduced-motion rules:
   - Chart lines draw in when the sample first scrolls into view; switching October/May or changing the amount morphs the dashed line and counts the headline to its new value (−$8,500 → $6,500). Markers and labels settle in once the line stops. The live result is marked `aria-busy` during the half-second tween, so screen readers announce only the final value.
   - Sections rise in as they enter the viewport; anything on screen at load shows immediately.
