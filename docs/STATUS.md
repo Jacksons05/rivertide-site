@@ -1,5 +1,11 @@
 # Current status — website
 
+## December 2 — one name for the app link (review branch)
+- Owner chose "app" as the single name for every website link into the app. Header, sample, closing section, How it works and Why River Tide now all say "Open the app"; the closing section heading is "Plan with your own numbers". Destinations are unchanged.
+- Homepage chart axis shows "$0" instead of "$0k"; in-chart low labels use full month names, matching the legend.
+- Checks: Vercel build and 16 marketing browser tests passed (link names asserted by accessible name). Header verified at 320px, 390px and 1440px with no horizontal overflow. Paired app check recorded in the PR.
+- Feedback address change to jackson@river-tide.com is pending: river-tide.com has no MX records yet. Preview only; no production release.
+
 ## November 30 — wave and forecast homepage rebuild
 - Homepage opens with the River Tide wordmark, slogan, tagline, and continuously drifting water. The editable forecast starts below the opening screen. Reduced motion uses a still image.
 - The forecast marks the purchase month separately, uses a common scale across dates for the same amount, and labels a shared low once. Existing campaign handoff, invalid-input handling, and month-end table remain covered. Added a direct planning app link below the sample.
