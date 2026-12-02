@@ -26,14 +26,15 @@ test('approved homepage and sample handoff',async({page},info)=>{
  await page.locator('#purchase-amount').fill('12000');
  const url=new URL((await page.locator('.demo-handoff').getAttribute('href'))!);
  expect(url.pathname).toBe('/demo');expect(url.searchParams.get('amount')).toBe('12000');expect(url.searchParams.get('date')).toBe('2027-05-15');
- await expect(page.getByRole('link',{name:'Use my own numbers'})).toHaveAttribute('href',/\/demo\?view=plan$/);
+ await expect(page.locator('.demo-controls a.text-link')).toHaveAttribute('href',/\/demo\?view=plan$/);
  await expect(page.locator('#purchase-chart circle')).toHaveCount(1);
  await expect(page.locator('#baseline-low')).toContainText('Shared low');
- await expect(page.getByRole('link',{name:'Open River Tide app'})).toHaveAttribute('href',/\/demo\?view=plan$/);
+ await expect(page.locator('.home-after a.button')).toHaveAttribute('href',/\/demo\?view=plan$/);
  await expect(page.locator('.chart-caption')).toHaveCSS('font-size','14px');
  const mobile=info.project.name==='mobile';
  const brand=await page.getByRole('link',{name:'River Tide Home'}).boundingBox();
- const workspaceLink=page.getByRole('link',{name:'Open workspace'});
+ for (const sel of ['.demo-controls a.text-link','.home-after a.button','header a.workspace-link']) await expect(page.locator(sel)).toHaveAccessibleName('Open the app');
+ const workspaceLink=page.locator('header a.workspace-link');
  await expect(workspaceLink).toHaveAttribute('href',/\/demo\?view=plan$/);
  await expect(workspaceLink).toHaveCSS('color','rgb(238, 238, 238)');
  const workspace=await workspaceLink.boundingBox();
