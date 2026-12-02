@@ -1,5 +1,12 @@
 # Current status — website
 
+## December 2 — ski shop sample, founding pilot, founder note, video end card (review branch)
+- Homepage sample has a Charter boat / Ski shop switch (Mad River Valley, winter peak). Ski: $15,000 in October → −$6,100 November low; February → $8,900. Heading, help text, timing labels, "Why this result?" figures and the app handoff (`?sample=ski`) follow the selection. Charter values unchanged. `demo-engine.js` regenerated from the app with `scripts/sync-marketing-demo.mjs`.
+- Founding pilot section: "Request a pilot call" opens a prefilled email (no backend; current feedback inbox until river-tide.com has mail records). No pricing claims.
+- Why River Tide: "From the founder" note written only from owner-stated facts; **owner confirmation required before release.**
+- Walkthrough videos end with "Try the sample" / "Watch again".
+- Checks: 28 marketing browser tests (new `next-features.spec.ts`); paired app verification passed.
+
 ## December 2 — premium motion and polish (released in #22, owner-authorized)
 - Owner asked for a premium feel. Homepage only, within the approved monochrome, two-size type and reduced-motion rules:
   - Chart lines draw in when the sample first scrolls into view; switching October/May or changing the amount morphs the dashed line and counts the headline to its new value (−$8,500 → $6,500). Markers and labels settle in once the line stops. The live result is marked `aria-busy` during the half-second tween, so screen readers announce only the final value.
