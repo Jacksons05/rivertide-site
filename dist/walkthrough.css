@@ -1,0 +1,6 @@
+/* Homepage video walkthrough (beta/video-walkthrough). */
+.hero-links{display:flex;flex-wrap:wrap;gap:8px 24px}
+.tide-home main>.walkthrough{padding:0 0 clamp(24px,4vw,48px)}
+.walkthrough-video{display:block;width:100%;height:auto;aspect-ratio:1440/900;background:#0b0b0b;border:1px solid #454545;border-radius:8px}
+.walkthrough-captions ol{margin:12px 0 0;padding-left:1.4em;color:#ccc}
+.walkthrough-captions li{margin:4px 0}

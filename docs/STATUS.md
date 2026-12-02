@@ -1,5 +1,11 @@
 # Current status — website
 
+## December 2 — homepage video walkthrough (preview branch)
+- Branch `beta/video-walkthrough` adds a 50-second silent, captioned walkthrough directly below the opening screen, plus a "Watch the walkthrough" link beside "Try the demo". A caption list sits under the video for readers who cannot watch it.
+- Recorded from the current app build (`rivertide-app` bf6f824, `/demo`) with sample data only: Overview ($52,400 cash, $500 estimated spending room), October vs. May purchase (−$8,500 vs. $6,500 March low), "Why this result?", and the first Plan step with fictional figures. Asset: `assets/river-tide-walkthrough.mp4` (0.9 MB, H.264, click to play, preload none) and poster.
+- Vercel build and 16 marketing browser tests passed. Playback verified in Chromium at 1440px; layout checked at 1440px and 390px. Captions are small at phone width; a vertical cut is not yet made.
+- Preview only. Older `rivertide-product-demo` and `rivertide-signature-demo` assets show the retired "Rivertide" wordmark and remain unused.
+
 ## November 30 — wave and forecast homepage rebuild
 - Homepage opens with the River Tide wordmark, slogan, tagline, and continuously drifting water. The editable forecast starts below the opening screen. Reduced motion uses a still image.
 - The forecast marks the purchase month separately, uses a common scale across dates for the same amount, and labels a shared low once. Existing campaign handoff, invalid-input handling, and month-end table remain covered. Added a direct planning app link below the sample.
