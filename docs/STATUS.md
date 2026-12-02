@@ -1,5 +1,15 @@
 # Current status — website
 
+## December 2 — premium motion and polish (review branch)
+- Owner asked for a premium feel. Homepage only, within the approved monochrome, two-size type and reduced-motion rules:
+  - Chart lines draw in when the sample first scrolls into view; switching October/May or changing the amount morphs the dashed line and counts the headline to its new value (−$8,500 → $6,500). Markers and labels settle in once the line stops. The live result is marked `aria-busy` during the half-second tween, so screen readers announce only the final value.
+  - Sections rise in as they enter the viewport; anything on screen at load shows immediately.
+  - A frosted bar with the wordmark and "Open the app" appears once the opening screen scrolls away; it is `inert` and hidden from assistive tech while off screen.
+  - Buttons lift slightly on hover and press in on click; money uses tabular numerals.
+  - Walkthrough videos show a play cover ("Watch the walkthrough · 0:50 / 0:36"); native controls appear once playing.
+- With reduced motion or no JavaScript, every element renders in its final state; no content depends on animation.
+- Checks: 16 existing browser tests (reduced motion) plus new `motion.spec.ts` (motion on: exact final values, no stuck `aria-busy`, bar, reveal, play cover) — 20 passed. Axe caught a play-button label mismatch, fixed. Reviewed frames at 1440px and 390px.
+
 ## December 2 — one name for the app link (merged to main in #21)
 - Owner chose "app" as the single name for every website link into the app. Header, sample, closing section, How it works and Why River Tide now all say "Open the app"; the closing section heading is "Plan with your own numbers". Destinations are unchanged.
 - Homepage chart axis shows "$0" instead of "$0k"; in-chart low labels use full month names, matching the legend.

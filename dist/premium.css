@@ -1,0 +1,40 @@
+/* Homepage polish (beta/premium-motion). Motion only runs when JS adds .rt-motion and the visitor has not asked for reduced motion. Monochrome; no new type sizes. */
+
+/* Sections rise in as they enter the viewport. */
+.rt-motion .rt-reveal{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.rt-motion .rt-reveal.is-in{opacity:1;transform:none}
+
+/* Chart markers settle in after a timing change. */
+.chart-marks.settle{animation:rt-marks-in .28s ease-out}
+@keyframes rt-marks-in{from{opacity:0}to{opacity:1}}
+
+/* Buttons: quiet lift on hover, press feedback, consistent transitions. */
+.tide-home .button,.tide-home .purchase-options button,.tide-home .workspace-link,.tide-home .hero-demo-link{transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease}
+@media (hover:hover){
+ .tide-home .button:hover,.tide-home .workspace-link:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+ .tide-home .purchase-options button:hover{border-color:#bdbdbd}
+}
+.tide-home .button:active,.tide-home .purchase-options button:active,.tide-home .workspace-link:active{transform:translateY(0) scale(.98);box-shadow:none}
+
+/* Money never jitters while it changes. */
+.tide-home .demo-answer h2,.tide-home .purchase-options span,.tide-home .monthly-table td{font-variant-numeric:tabular-nums}
+
+/* Frosted bar that appears once the opening screen has scrolled away. */
+.rt-scrollbar{position:fixed;inset:0 0 auto 0;z-index:50;transform:translateY(-100%);transition:transform .35s cubic-bezier(.22,.61,.36,1);background:rgba(16,16,16,.72);-webkit-backdrop-filter:saturate(140%) blur(14px);backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.rt-scrollbar.is-on{transform:none}
+.rt-scrollbar .contain{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:16px}
+.rt-scrollbar .brand{display:inline-flex;align-items:center;min-height:48px;color:#eee;text-decoration:none}
+.rt-scrollbar .workspace-link{display:inline-flex;align-items:center;min-height:44px;gap:10px;padding:6px 14px;background:rgba(38,38,38,.88);color:#eee!important;border:1px solid #818181;white-space:nowrap;text-decoration:none}
+body.rt-design .rt-scrollbar .rt-wordmark{font-family:var(--rt-font);letter-spacing:-.018em}
+body.rt-design .rt-scrollbar .wordmark-signature{display:inline-block;width:17px;color:transparent;font-size:inherit!important;background:url('/assets/rivertide-signature-r.svg') left 0 top 4px / auto 22px no-repeat}
+@media (forced-colors:active){body.rt-design .rt-scrollbar .wordmark-signature{color:CanvasText;background:none}}
+@media (prefers-reduced-motion:reduce){.rt-scrollbar{transition:none}}
+
+/* Video play cover: poster stays visible, one clear play button with duration. */
+.rt-video{position:relative}
+.rt-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;width:100%;border:0;padding:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.45));color:#fff;cursor:pointer;border-radius:8px}
+.rt-play span{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:10px 22px 10px 12px;border-radius:999px;background:rgba(16,16,16,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);transition:transform .2s ease,background-color .2s ease}
+.rt-play svg{width:36px;height:36px;flex:none}
+.rt-play:hover span{transform:scale(1.04);background:rgba(28,28,28,.86)}
+.rt-play:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.rt-play[hidden]{display:none}
