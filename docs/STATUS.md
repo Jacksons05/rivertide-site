@@ -1,5 +1,11 @@
 # Current status — website
 
+## December 2 — one name for the app link (merged to main in #21)
+- Owner chose "app" as the single name for every website link into the app. Header, sample, closing section, How it works and Why River Tide now all say "Open the app"; the closing section heading is "Plan with your own numbers". Destinations are unchanged.
+- Homepage chart axis shows "$0" instead of "$0k"; in-chart low labels use full month names, matching the legend.
+- Checks: Vercel build and 16 marketing browser tests passed (link names asserted by accessible name). Header verified at 320px, 390px and 1440px with no horizontal overflow. Paired app check recorded in the PR.
+- Feedback address change to jackson@river-tide.com is pending: river-tide.com has no MX records yet. Merged to main by the owner (#21).
+
 ## December 2 — homepage video walkthrough (preview branch)
 - Branch `beta/video-walkthrough` adds a silent, captioned walkthrough directly below the opening screen, plus a "Watch the walkthrough" link beside "Try the demo". Desktop shows a 50-second landscape cut; at 760px and below a 36-second vertical cut (1080×1920, also usable for TikTok) replaces it. Each cut has a caption list for readers who cannot watch it. Both are click to play, preload none.
 - Recorded from the current app build (`rivertide-app` bf6f824, `/demo`) with sample data only: Overview ($52,400 cash, $500 estimated spending room), October vs. May purchase (−$8,500 vs. $6,500 March low), "Why this result?", and (landscape only) the first Plan step with fictional figures. Assets: `assets/river-tide-walkthrough.mp4` (0.9 MB) and `assets/river-tide-walkthrough-vertical.mp4` (2.3 MB), with posters. The vertical cut is recorded at 540×960 and upscaled.
