@@ -51,7 +51,15 @@
       video.play().catch(() => {});
       video.focus();
     });
-    video.addEventListener('play', () => { button.hidden = true; video.controls = true; });
+    video.addEventListener('play', () => { button.hidden = true; video.controls = true; end.hidden = true; });
     wrap.append(button);
+    // When the walkthrough finishes, offer the next step instead of a frozen last frame.
+    const end = document.createElement('div');
+    end.className = 'rt-video-end'; end.hidden = true;
+    end.innerHTML = '<p>That’s River Tide in under a minute.</p><div class="actions"><a class="button" href="#example">Try the sample</a><button type="button" class="button outline">Watch again</button></div>';
+    end.querySelector('a').addEventListener('click', () => { end.hidden = true; });
+    end.querySelector('button').addEventListener('click', () => { end.hidden = true; video.currentTime = 0; video.play().catch(() => {}); });
+    video.addEventListener('ended', () => { end.hidden = false; video.controls = false; end.querySelector('a').focus({preventScroll: true}); });
+    wrap.append(end);
   }
 })();

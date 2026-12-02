@@ -1,19 +1,29 @@
 import {track} from './analytics.js';
-import {demoProfile,forecast,purchaseScenario} from './demo-engine.js';
-const profile=demoProfile(),base=forecast(profile,profile.demoAsOf);
+import {demoProfile,skiDemoProfile,forecast,purchaseScenario} from './demo-engine.js';
+const SAMPLES={charter:{profile:demoProfile,later:['2027-05-15','May'],help:'Sample charter business',heading:'Buy in October or wait until May?'},ski:{profile:skiDemoProfile,later:['2027-02-15','February'],help:'Sample ski shop',heading:'Buy in October or wait until February?'}};
+let sampleKey='charter',profile=demoProfile(),base=forecast(profile,profile.demoAsOf);
 const money=n=>(n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:2});
 const month=m=>new Date(m+'-15T12:00:00').toLocaleDateString('en-US',{month:'long'});
 const set=(id,value)=>document.getElementById(id).textContent=value;
-const buffer=base.breakdown.buffer,svg=document.getElementById('purchase-chart'),input=document.getElementById('purchase-amount');
+let buffer=base.breakdown.buffer;const svg=document.getElementById('purchase-chart'),input=document.getElementById('purchase-amount');
 let selected='2026-10-15',lastAmount=15000,lastDate=selected;
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const answer=document.querySelector('.demo-answer');
 let shownAfter=null,shownLow=null,revealed=false,frame=0;
 const ease=t=>1-Math.pow(1-t,3);
-set('cash',money(base.breakdown.cash));set('spend',money(base.availableToSpend));
 const labels={obligations:'Bills due within 90 days',buffer:'Minimum cushion',seasonalReserve:'Held for months when costs exceed income',snapshot:'Left after these amounts',forecastHeadroom:'Room above the cushion at the lowest month'};
-document.getElementById('math').innerHTML=Object.entries(labels).map(([key,label])=>'<div><dt>'+label+'</dt><dd>'+money(base.breakdown[key])+'</dd></div>').join('');
-set('spending-bridge',`River Tide uses the lower of two checks: cash left after bills and reserves (${money(base.breakdown.snapshot)}), and March's room above your cushion (${money(base.breakdown.forecastHeadroom)}).`);
+const laterButton=document.getElementById('buy-may');
+function applySample(){
+ set('cash',money(base.breakdown.cash));set('spend',money(base.availableToSpend));
+ document.getElementById('math').innerHTML=Object.entries(labels).map(([key,label])=>'<div><dt>'+label+'</dt><dd>'+money(base.breakdown[key])+'</dd></div>').join('');
+ set('spending-bridge',`River Tide uses the lower of two checks: cash left after bills and reserves (${money(base.breakdown.snapshot)}), and ${month(base.projectedLow.month)}'s room above your cushion (${money(base.breakdown.forecastHeadroom)}).`);
+ const s=SAMPLES[sampleKey];
+ laterButton.dataset.date=s.later[0];laterButton.firstChild.textContent='Buy in '+s.later[1];
+ set('purchase-help',`${s.help} with a ${money(buffer)} cash cushion`);
+ const heading=document.getElementById('sample-question');if(heading)heading.textContent=s.heading;
+ document.querySelectorAll('[data-sample]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sample===sampleKey)));
+}
+applySample();
 function update(){
  const raw=input.value,entered=Number(raw),valid=raw.trim()!==''&&Number.isFinite(entered)&&entered>=1&&entered<=1000000&&/^\d+(\.\d{0,2})?$/.test(raw);
  if(valid){lastAmount=entered;lastDate=selected;}
@@ -24,7 +34,9 @@ function update(){
   const url=new URL(handoff.href);
   url.searchParams.delete('amount');
   url.searchParams.delete('date');
+  url.searchParams.delete('sample');
   if(supported){url.searchParams.set('amount',String(amount));url.searchParams.set('date',selected);}
+  if(sampleKey!=='charter')url.searchParams.set('sample',sampleKey);
   handoff.href=url.toString();
   handoff.textContent=supported?'Explore this decision →':'Open the sample demo →';
   document.getElementById('handoff-note').hidden=supported;
@@ -33,7 +45,7 @@ function update(){
  document.querySelector('.demo-result').dataset.invalid=String(!valid);
  const stale=document.getElementById('stale-result');stale.hidden=valid;stale.textContent=`Result still shows a ${money(lastAmount)} purchase in ${month(lastDate.slice(0,7))}.`;
  document.querySelectorAll('[data-date]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.date===selected)));
- const result=purchaseScenario(profile,profile.demoAsOf,amount,lastDate),oct=purchaseScenario(profile,profile.demoAsOf,amount,'2026-10-15'),may=purchaseScenario(profile,profile.demoAsOf,amount,'2027-05-15');
+ const result=purchaseScenario(profile,profile.demoAsOf,amount,lastDate),oct=purchaseScenario(profile,profile.demoAsOf,amount,'2026-10-15'),may=purchaseScenario(profile,profile.demoAsOf,amount,laterButton.dataset.date);
  set('low-month',month(result.after.projectedLow.month));
  set('scenario-status',result.shortfall>0?`Projected low · Below your ${money(buffer)} cushion`:`Projected low · At or above your ${money(buffer)} cushion at each month end`);
  const sharedLow=base.projectedLow.month===result.after.projectedLow.month&&base.projectedLow.amount===result.after.projectedLow.amount;
@@ -43,7 +55,7 @@ function update(){
  set('october-low',`${money(oct.after.projectedLow.amount)} · ${month(oct.after.projectedLow.month)}`);set('may-low',`${money(may.after.projectedLow.amount)} · ${month(may.after.projectedLow.month)}`);
  set('explanation',`The ${money(amount)} purchase reduces cash from ${month(lastDate.slice(0,7))} onward. Each point estimates cash at the end of the month.`);
  set('oct-copy',`October purchase: ${money(oct.after.projectedLow.amount)} low in ${month(oct.after.projectedLow.month)}.`);
- set('may-copy',`May purchase: ${money(may.after.projectedLow.amount)} low in ${month(may.after.projectedLow.month)}.`);
+ set('may-copy',`${month(laterButton.dataset.date.slice(0,7))} purchase: ${money(may.after.projectedLow.amount)} low in ${month(may.after.projectedLow.month)}.`);
  const width=Math.max(250,svg.clientWidth),height=window.matchMedia('(max-width:760px)').matches?230:300,left=58,right=20,top=28,bottom=32;
  const min=Math.min(0,...oct.after.points.map(p=>p.projectedCash),...may.after.points.map(p=>p.projectedCash)),max=Math.max(buffer,...base.points.map(p=>p.projectedCash));
  const step=Math.max(20000,Math.ceil((max-min)/4/20000)*20000),lo=Math.floor(min/step)*step,hi=Math.ceil(max/step)*step;
@@ -80,6 +92,11 @@ function update(){
 }
 input.disabled=false;input.addEventListener('input',()=>{update();if(input.getAttribute('aria-invalid')==='false')track('scenario_completed');});
 document.querySelectorAll('[data-date]').forEach(button=>{button.disabled=false;button.addEventListener('click',()=>{selected=button.dataset.date;update();if(input.getAttribute('aria-invalid')==='false')track('scenario_completed');});});
+document.querySelectorAll('[data-sample]').forEach(button=>{button.disabled=false;button.addEventListener('click',()=>{
+ if(button.dataset.sample===sampleKey)return;
+ sampleKey=button.dataset.sample;profile=SAMPLES[sampleKey].profile();base=forecast(profile,profile.demoAsOf);buffer=base.breakdown.buffer;
+ selected='2026-10-15';lastAmount=15000;lastDate=selected;input.value='15000';shownAfter=null;
+ applySample();update();track('scenario_completed');});});
 window.addEventListener('resize',update);update();
 if(!reduceMotion.matches&&'IntersectionObserver' in window){
  const io=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;io.disconnect();

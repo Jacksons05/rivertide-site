@@ -38,3 +38,23 @@ body.rt-design .rt-scrollbar .wordmark-signature{display:inline-block;width:17px
 .rt-play:hover span{transform:scale(1.04);background:rgba(28,28,28,.86)}
 .rt-play:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .rt-play[hidden]{display:none}
+
+/* Sample switch: summer vs winter business (beta/next-features). */
+.sample-switch{display:grid;grid-template-columns:repeat(2,minmax(0,280px));gap:12px;margin-top:20px}
+.sample-switch button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:60px;padding:10px 16px;text-align:left;font-weight:600}
+.sample-switch button span{font-weight:400;opacity:.75}
+.sample-switch button[aria-pressed=true]{background:#e7e7e7;color:#111;border-color:#e7e7e7}
+@media(max-width:760px){.sample-switch{grid-template-columns:1fr 1fr}}
+
+/* End-of-video call to action. */
+.rt-video-end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(10,10,10,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:8px;text-align:center;padding:24px}
+.rt-video-end[hidden]{display:none}
+.rt-video-end p{margin:0;color:#eee}
+.rt-video-end .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* Founding pilot section. */
+.pilot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
+.pilot ul{margin:0;padding-left:1.2em;color:#ccc}
+.pilot li{margin:6px 0}
+.pilot .pilot-actions{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+@media(max-width:760px){.pilot{grid-template-columns:1fr;gap:16px}}

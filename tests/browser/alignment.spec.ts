@@ -29,11 +29,11 @@ test('approved homepage and sample handoff',async({page},info)=>{
  await expect(page.locator('.demo-controls a.text-link')).toHaveAttribute('href',/\/demo\?view=plan$/);
  await expect(page.locator('#purchase-chart circle')).toHaveCount(1);
  await expect(page.locator('#baseline-low')).toContainText('Shared low');
- await expect(page.locator('.home-after a.button')).toHaveAttribute('href',/\/demo\?view=plan$/);
+ await expect(page.locator('.home-after:not(.pilot) a.button')).toHaveAttribute('href',/\/demo\?view=plan$/);
  await expect(page.locator('.chart-caption')).toHaveCSS('font-size','14px');
  const mobile=info.project.name==='mobile';
  const brand=await page.getByRole('link',{name:'River Tide Home'}).boundingBox();
- for (const sel of ['.demo-controls a.text-link','.home-after a.button','header a.workspace-link']) await expect(page.locator(sel)).toHaveAccessibleName('Open the app');
+ for (const sel of ['.demo-controls a.text-link','.home-after:not(.pilot) a.button','header a.workspace-link']) await expect(page.locator(sel)).toHaveAccessibleName('Open the app');
  const workspaceLink=page.locator('header a.workspace-link');
  await expect(workspaceLink).toHaveAttribute('href',/\/demo\?view=plan$/);
  await expect(workspaceLink).toHaveCSS('color','rgb(238, 238, 238)');
