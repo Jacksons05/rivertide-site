@@ -1,0 +1,10 @@
+/* Homepage video walkthrough (beta/video-walkthrough). Landscape cut above 760px, vertical cut at phone widths. */
+.hero-links{display:flex;flex-wrap:wrap;gap:8px 24px}
+.tide-home main>.walkthrough{padding:0 0 clamp(24px,4vw,48px)}
+.walkthrough-video{display:block;width:100%;height:auto;background:#0b0b0b;border:1px solid #454545;border-radius:8px}
+.walkthrough-wide .walkthrough-video{aspect-ratio:1440/900}
+.walkthrough-tall{display:none}
+.walkthrough-tall .walkthrough-video{aspect-ratio:1080/1920;max-height:80vh;width:auto;max-width:100%;margin:0 auto}
+.walkthrough-captions ol{margin:12px 0 0;padding-left:1.4em;color:#ccc}
+.walkthrough-captions li{margin:4px 0}
+@media(max-width:760px){.walkthrough-wide{display:none}.walkthrough-tall{display:block}}
