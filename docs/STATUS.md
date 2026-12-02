@@ -1,10 +1,10 @@
 # Current status — website
 
 ## December 2 — homepage video walkthrough (preview branch)
-- Branch `beta/video-walkthrough` adds a 50-second silent, captioned walkthrough directly below the opening screen, plus a "Watch the walkthrough" link beside "Try the demo". A caption list sits under the video for readers who cannot watch it.
-- Recorded from the current app build (`rivertide-app` bf6f824, `/demo`) with sample data only: Overview ($52,400 cash, $500 estimated spending room), October vs. May purchase (−$8,500 vs. $6,500 March low), "Why this result?", and the first Plan step with fictional figures. Asset: `assets/river-tide-walkthrough.mp4` (0.9 MB, H.264, click to play, preload none) and poster.
-- Vercel build and 16 marketing browser tests passed. Playback verified in Chromium at 1440px; layout checked at 1440px and 390px. Captions are small at phone width; a vertical cut is not yet made.
-- Preview only. Older `rivertide-product-demo` and `rivertide-signature-demo` assets show the retired "Rivertide" wordmark and remain unused.
+- Branch `beta/video-walkthrough` adds a silent, captioned walkthrough directly below the opening screen, plus a "Watch the walkthrough" link beside "Try the demo". Desktop shows a 50-second landscape cut; at 760px and below a 36-second vertical cut (1080×1920, also usable for TikTok) replaces it. Each cut has a caption list for readers who cannot watch it. Both are click to play, preload none.
+- Recorded from the current app build (`rivertide-app` bf6f824, `/demo`) with sample data only: Overview ($52,400 cash, $500 estimated spending room), October vs. May purchase (−$8,500 vs. $6,500 March low), "Why this result?", and (landscape only) the first Plan step with fictional figures. Assets: `assets/river-tide-walkthrough.mp4` (0.9 MB) and `assets/river-tide-walkthrough-vertical.mp4` (2.3 MB), with posters. The vertical cut is recorded at 540×960 and upscaled.
+- Checks: Vercel build and 16 marketing browser tests passed. Playback verified in Chromium at 1440px (landscape), 390px and 320px (vertical); no horizontal overflow. `scripts/test-story.mjs` and `scripts/test-marketing-polish.mjs` fail identically on `main` (stale selectors and a sample-above-fold assertion predating this branch); the video further lowers the interactive sample on the page, a deliberate trade-off.
+- Preview only; no production release. Older `rivertide-product-demo` and `rivertide-signature-demo` assets show the retired "Rivertide" wordmark and remain unused.
 
 ## November 30 — wave and forecast homepage rebuild
 - Homepage opens with the River Tide wordmark, slogan, tagline, and continuously drifting water. The editable forecast starts below the opening screen. Reduced motion uses a still image.
