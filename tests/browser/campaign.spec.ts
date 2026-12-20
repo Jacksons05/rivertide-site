@@ -23,7 +23,9 @@ test('campaign source survives the sample handoff and edits', async ({page}) => 
 test('secondary page handoff only forwards approved sources', async ({page}) => {
   for (const source of ['chamber', 'email', 'unknown']) {
     await page.goto('/how-it-works?utm_source=' + source);
-    const link = page.locator('a[href$="/demo"], a[href*="/demo?utm_source="]');
-    await expect(link).toHaveAttribute('href', source === 'unknown' ? /\/demo$/ : new RegExp('/demo\\?utm_source=' + source + '$'));
+    const links = page.getByRole('link', {name: /^Try a sample/});
+    await expect(links).toHaveCount(2);
+    const expectedHref = source === 'unknown' ? /\/demo$/ : new RegExp('/demo\\?utm_source=' + source + '$');
+    for (const link of await links.all()) await expect(link).toHaveAttribute('href', expectedHref);
   }
 });

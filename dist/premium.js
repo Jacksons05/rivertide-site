@@ -24,7 +24,7 @@
     bar.className = 'rt-scrollbar';
     bar.setAttribute('inert', ''); bar.setAttribute('aria-hidden', 'true');
     bar.innerHTML = '<div class="contain"><span class="brand" aria-hidden="true"><span class="rt-wordmark"><span class="wordmark-signature">R</span>iver Tide</span></span>'
-      + `<a class="button outline workspace-link" href="${appLink.href}">Open the app <span aria-hidden="true">↗</span></a></div>`;
+      + `<a class="button outline workspace-link" href="${appLink.href}">Build a trial plan <span aria-hidden="true">↗</span></a></div>`;
     document.body.append(bar);
     new IntersectionObserver(([entry]) => {
       const on = !entry.isIntersecting;

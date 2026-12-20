@@ -24,7 +24,7 @@ test('sections reveal, the scroll bar appears after the opening, and the play co
   await page.locator('.home-after').last().scrollIntoViewIfNeeded();
   await expect(bar).toHaveClass(/is-on/);
   await expect(bar).not.toHaveAttribute('inert', /.*/);
-  await expect(bar.getByRole('link', {name: 'Open the app'})).toHaveAttribute('href', /\/demo\?view=plan$/);
+  await expect(bar.getByRole('link', {name: 'Build a trial plan'})).toHaveAttribute('href', /\/demo\?view=plan$/);
   await expect(page.locator('.home-after').last()).toHaveClass(/is-in/);
   const visibleCut = info.project.name === 'mobile' ? '.walkthrough-tall' : '.walkthrough-wide';
   const play = page.locator(`${visibleCut} .rt-play`);

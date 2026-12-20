@@ -7,19 +7,19 @@ test('approved homepage and sample handoff',async({page},info)=>{
  expect(await water.evaluate(el=>{
   const style=getComputedStyle(el,'::before');
   return [style.animationName,style.animationDuration,style.animationIterationCount];
- })).toEqual(['water-drift','9s','infinite']);
+ })).toEqual(['none','0s','1']);
  await page.emulateMedia({reducedMotion:'reduce'});
  expect(await water.evaluate(el=>getComputedStyle(el,'::before').animationName)).toBe('none');
  expect(await water.evaluate(el=>getComputedStyle(el,'::before').backgroundImage)).toContain('tide-ocean.webp');
- await expect(page.getByRole('heading',{name:"Plan for the quiet months."})).toBeVisible();
+ await expect(page.getByRole('heading',{name:"See how today’s spending affects your slow months."})).toBeVisible();
  const example=page.locator('#example');
  const demoTop=(await example.boundingBox())!.y;
  const heroBottom=(await page.locator('.opening').boundingBox())!.height;
- const viewportHeight=page.viewportSize()!.height;
- expect(demoTop).toBeGreaterThanOrEqual(viewportHeight-1);
- expect(heroBottom).toBeGreaterThanOrEqual(viewportHeight-1);
+ const walkthroughTop=(await page.locator('#walkthrough').boundingBox())!.y;
+ expect(demoTop).toBeLessThan(walkthroughTop);
+ expect((await page.locator('.hero-primary').boundingBox())!.y).toBeLessThan(page.viewportSize()!.height);
  expect(demoTop).toBeGreaterThan(heroBottom);
- await page.getByRole('link',{name:'Try the demo'}).click();
+ await page.getByRole('link',{name:'Try a purchase example'}).click();
  await expect(page).toHaveURL(/#example$/);
  await expect(page.locator('.demo-result')).toHaveCSS('background-color','rgb(27, 27, 27)');
  await page.locator('#buy-may').click();
@@ -33,7 +33,7 @@ test('approved homepage and sample handoff',async({page},info)=>{
  await expect(page.locator('.chart-caption')).toHaveCSS('font-size','14px');
  const mobile=info.project.name==='mobile';
  const brand=await page.getByRole('link',{name:'River Tide Home'}).boundingBox();
- for (const sel of ['.demo-controls a.text-link','.home-after:not(.pilot) a.button','header a.workspace-link']) await expect(page.locator(sel)).toHaveAccessibleName('Open the app');
+ for (const sel of ['.demo-controls a.text-link','.home-after:not(.pilot) a.button','header a.workspace-link']) await expect(page.locator(sel)).toHaveAccessibleName('Build a trial plan');
  const workspaceLink=page.locator('header a.workspace-link');
  await expect(workspaceLink).toHaveAttribute('href',/\/demo\?view=plan$/);
  await expect(workspaceLink).toHaveCSS('color','rgb(238, 238, 238)');
