@@ -44,3 +44,16 @@ test('the walkthrough ends with a next step', async ({page}, info) => {
   await end.getByRole('button', {name: 'Watch again'}).click();
   await expect(end).toBeHidden();
 });
+
+test('campaign links open the selected sample, with charter as the fallback', async ({page}) => {
+  await page.goto('/?sample=ski&utm_source=tiktok#example');
+  await expect(page.locator('[data-sample="ski"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#march-value')).toHaveText('−$6,100');
+  const handoff = new URL((await page.locator('.demo-handoff').getAttribute('href'))!);
+  expect(handoff.searchParams.get('sample')).toBe('ski');
+  expect(handoff.searchParams.get('utm_source')).toBe('tiktok');
+
+  await page.goto('/?sample=unknown#example');
+  await expect(page.locator('[data-sample="charter"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#march-value')).toHaveText('−$8,500');
+});

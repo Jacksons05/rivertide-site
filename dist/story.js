@@ -1,7 +1,9 @@
 import {track} from './analytics.js';
 import {demoProfile,skiDemoProfile,forecast,purchaseScenario} from './demo-engine.js';
 const SAMPLES={charter:{profile:demoProfile,later:['2027-05-15','May'],help:'Sample charter business',heading:'Buy in October or wait until May?'},ski:{profile:skiDemoProfile,later:['2027-02-15','February'],help:'Sample ski shop',heading:'Buy in October or wait until February?'}};
-let sampleKey='charter',profile=demoProfile(),base=forecast(profile,profile.demoAsOf);
+const requestedSample=new URLSearchParams(location.search).get('sample');
+let sampleKey=Object.hasOwn(SAMPLES,requestedSample)?requestedSample:'charter';
+let profile=SAMPLES[sampleKey].profile(),base=forecast(profile,profile.demoAsOf);
 const money=n=>(n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:2});
 const month=m=>new Date(m+'-15T12:00:00').toLocaleDateString('en-US',{month:'long'});
 const set=(id,value)=>document.getElementById(id).textContent=value;
